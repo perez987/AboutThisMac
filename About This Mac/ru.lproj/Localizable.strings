@@ -15,7 +15,8 @@
 "segment.title.overview" = "Обзор";
 "segment.title.display" = "Дисплей";
 "segment.title.displays" = "Дисплеи";
-"segment.title.storage" = "Диски";
+"segment.title.storage" = "Диск";
+"segment.title.storages" = "Диски";
 "segment.title.audio" = "Аудио";
 "segment.title.support" = "Поддержка";
 

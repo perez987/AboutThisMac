@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import AppKit
 import SwiftUI
 
 // MARK: - Navigation Sections
@@ -25,17 +26,28 @@ enum AppSection: String, CaseIterable, Identifiable {
     }
     
     var title: String {
-        switch self {
-        case .overview: return NSLocalizedString("segment.title.overview", comment: "Overview")
-        case .displays: return NSLocalizedString("segment.title.displays", comment: "Displays")
-        case .storage: return NSLocalizedString("segment.title.storage", comment: "Storage")
-        case .audio: return NSLocalizedString("segment.title.audio", comment: "Audio")
-        case .thermal: return NSLocalizedString("segment.title.thermal", comment: "Thermal Sensors")
-        case .network: return NSLocalizedString("segment.title.network", comment: "Network")
-        case .bluetooth: return NSLocalizedString("segment.title.bluetooth", comment: "Bluetooth")
-        case .support: return NSLocalizedString("segment.title.support", comment: "Support")
+            switch self {
+            case .overview: return NSLocalizedString("segment.title.overview", comment: "Overview")
+            case .displays:
+                let key = NSScreen.screens.count > 1 ? "segment.title.displays" : "segment.title.display"
+                return NSLocalizedString(key, comment: "Display or Displays")
+            case .storage:
+                let urls = FileManager.default.mountedVolumeURLs(
+                    includingResourceValuesForKeys: [.volumeIsBrowsableKey],
+                    options: [.skipHiddenVolumes]
+                ) ?? []
+                let count = urls.filter {
+                    (try? $0.resourceValues(forKeys: [.volumeIsBrowsableKey]).volumeIsBrowsable) ?? true
+                }.count
+                let key = count > 1 ? "segment.title.storages" : "segment.title.storage"
+                return NSLocalizedString(key, comment: "Storage or Storages")
+            case .audio: return NSLocalizedString("segment.title.audio", comment: "Audio")
+            case .thermal: return NSLocalizedString("segment.title.thermal", comment: "Thermal Sensors")
+            case .network: return NSLocalizedString("segment.title.network", comment: "Network")
+            case .bluetooth: return NSLocalizedString("segment.title.bluetooth", comment: "Bluetooth")
+            case .support: return NSLocalizedString("segment.title.support", comment: "Support")
+            }
         }
-    }
     
     var systemImage: String {
         switch self {

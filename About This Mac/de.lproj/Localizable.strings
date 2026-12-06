@@ -15,7 +15,8 @@
 "segment.title.overview" = "Übersicht";
 "segment.title.display" = "Monitor";
 "segment.title.displays" = "Monitore";
-"segment.title.storage" = "Systemfestplatte";
+"segment.title.storage" = "Festplatte";
+"segment.title.storages" = "Festplatten";
 "segment.title.audio" = "Audio";
 "segment.title.support" = "Support";
 

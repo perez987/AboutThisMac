@@ -15,7 +15,8 @@
 "segment.title.overview" = "Panoramica";
 "segment.title.display" = "Schermo";
 "segment.title.displays" = "Schermi";
-"segment.title.storage" = "Disco di sistema";
+"segment.title.storage" = "Disco";
+"segment.title.storages" = "Dischi";
 "segment.title.audio" = "Audio";
 "segment.title.support" = "Supporto";
 
