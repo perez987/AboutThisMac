@@ -10,7 +10,7 @@ A native macOS utility styled after the classic "About This Mac" window, expande
 
 The user *iTGower* has worked on an alternative version of [About This Hack](https://github.com/perez987/About-This-Hack), called AboutThisMac.
 
-Although it is based on my project—which is quite evident—it has managed to distinguish itself enough that I consideqr it a very good version of my app; in fact, we have even collaborated on some of the contributions. It is aesthetically very well-executed and includes new features—some of which I have ported over to About This Hack, as I found them to be significant improvements.
+Although it is based on my project—which is quite evident—it has managed to distinguish itself enough that I consider it a very good version of my app; in fact, we have even collaborated on some of the contributions. It is aesthetically very well-executed and includes new features—some of which I have ported over to About This Hack, as I found them to be significant improvements.
 
 *iTGower* is unable to work on the project for the time being, so I am taking the initiative to help introduce his project to more users.
 
@@ -59,6 +59,8 @@ Although it is based on my project—which is quite evident—it has managed to 
    * `About This Mac-vX.X.X-universal.dmg` — **Universal** build (compatible with all Macs)
 2. Open the downloaded `.dmg` file and drag **About This Mac** into your **Applications** folder.
 
+The app and the `.dmg` are signed with a Developer ID certificate and notarized by Apple, so the app opens normally with no Gatekeeper warnings.
+
 <p align="center">
   <img src="Images/dmg-installer.png" alt="DMG Installer" width="600">
 </p>
@@ -81,6 +83,37 @@ You can build the `.dmg` installers locally using the included `build.sh` script
   ```bash
   pip3 install dmgbuild
   ```
+
+### Signing and Notarization (one-time setup)
+
+`build.sh` signs the app and the `.dmg` with a **Developer ID Application** certificate, submits the `.dmg` to Apple for notarization and staples the ticket. Before running it for the first time:
+
+1. Install the team's **Developer ID Application** certificate in your login keychain (Xcode → Settings → Accounts → Manage Certificates) and check that it is available:
+   ```bash
+   security find-identity -v -p codesigning
+   ```
+2. Create the `AC_PASSWORD` notarization profile in your keychain. It needs an app-specific password, generated at [account.apple.com](https://account.apple.com) (Sign-In and Security → App-Specific Passwords):
+   ```bash
+   xcrun notarytool store-credentials "AC_PASSWORD" --apple-id "<your Apple ID>" --team-id ER43ZD2S4U
+   ```
+   Check that the profile works:
+   ```bash
+   xcrun notarytool history --keychain-profile "AC_PASSWORD"
+   ```
+
+The script checks the certificate and the profile before building and stops if either one is missing.
+
+To build with a different account, override the defaults with environment variables:
+
+```bash
+SIGN_IDENTITY="Developer ID Application: Your Name (TEAMID)" TEAM_ID="TEAMID" NOTARY_PROFILE="MY_PROFILE" ./build.sh
+```
+
+Without a Developer ID account, build unsigned (no notarization). Users will then need to allow the app in **System Settings → Privacy & Security → "Open Anyway"** on first launch:
+
+```bash
+SIGN_IDENTITY="" ./build.sh
+```
 
 ### Build Instructions
 
