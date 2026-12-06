@@ -11,6 +11,7 @@
 
 /* Segmented Control Titles */
 "segment.title.overview" = "Overview";
+"segment.title.display" = "Display";
 "segment.title.displays" = "Displays";
 "segment.title.storage" = "Storage";
 "segment.title.audio" = "Audio";
@@ -43,6 +44,7 @@
 "spec.memory" = "Memory ";
 "spec.graphics" = "Graphics ";
 "spec.display" = "Display ";
+"spec.displays" = "Displays ";
 "spec.startup_disk" = "System disk ";
 "spec.serial_number" = "Serial Number ";
 "spec.bootloader" = "Bootloader ";

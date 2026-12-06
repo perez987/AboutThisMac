@@ -2,44 +2,46 @@
 //  HCDisplay.swift
 //  About This Mac
 //
+//  Created by iTGemini on 06.12.2026.
+//
 
 import Foundation
 
 final class HCDisplay: @unchecked Sendable {
     static let shared = HCDisplay()
     private init() {}
-
+    
     private var _displayInfo: (mainDisplay: String, allDisplays: String)?
     private let displayLock = NSLock()
-
+    
     private var displayInfo: (mainDisplay: String, allDisplays: String) {
         displayLock.lock()
         defer { displayLock.unlock() }
-
+        
         if let cached = _displayInfo {
             return cached
         }
-
+        
         let computed = computeDisplayInfo()
         _displayInfo = computed
         return computed
     }
-
+    
     func reset() {
         displayLock.lock()
         defer { displayLock.unlock() }
         _displayInfo = nil
     }
-
+    
     private func computeDisplayInfo() -> (mainDisplay: String, allDisplays: String) {
         // Use cached data from HardwareCollector instead of file I/O
         guard let content = HardwareCollector.shared.getCachedFileContent(InitGlobVar.scrFilePath) else {
             print("Error: No display data available from HardwareCollector")
             return ("Unknown Display", "No display information available")
         }
-
+        
         let lines = content.components(separatedBy: .newlines)
-
+        
         // Find the Displays: subsection anywhere in the output
         guard let displaysIndex = lines.firstIndex(where: { line in
             let trimmed = line.trimmingCharacters(in: .whitespaces)
@@ -48,7 +50,7 @@ final class HCDisplay: @unchecked Sendable {
             print("Error: Displays section not found in cached data")
             return ("Unknown Display", "No display information available")
         }
-
+        
         // Collect display lines - they are indented after "Displays:"
         // Skip blank lines (modern system_profiler output has blank lines between sections).
         // Stop only when a non-empty line returns to a shallower indentation level.
@@ -57,35 +59,40 @@ final class HCDisplay: @unchecked Sendable {
         while i < lines.count {
             let line = lines[i]
             let trimmed = line.trimmingCharacters(in: .whitespaces)
-
+            
             if trimmed.isEmpty {
                 i += 1
                 continue
             }
-
+            
             // Stop when indentation decreases to root level (no longer inside Displays:)
             if !line.hasPrefix("        "), !line.hasPrefix("\t") {
                 break
             }
-
+            
             displayLines.append(line)
             i += 1
         }
-
+        
         let mainDisplay = getMainDisplayInfo(from: displayLines)
         // For a full list, include the same block
         let allDisplays = getAllDisplaysInfo(from: displayLines)
-
+        
         return (mainDisplay, allDisplays)
     }
-
+    
     func getDisp() -> String {
         return displayInfo.mainDisplay
     }
-
+    
     func getDispInfo() -> String {
         return displayInfo.allDisplays
     }
+    
+    private func cleanLine(_ line: String) -> String {
+        line.trimmingCharacters(in: .whitespaces)
+    }
+}
 
     private func cleanLine(_ line: String) -> String {
         line.trimmingCharacters(in: .whitespaces)
@@ -174,4 +181,3 @@ final class HCDisplay: @unchecked Sendable {
 
         return result.trimmingCharacters(in: .newlines)
     }
-}

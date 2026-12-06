@@ -13,6 +13,7 @@
 
 /* Segmented Control Titles */
 "segment.title.overview" = "Übersicht";
+"segment.title.display" = "Monitor";
 "segment.title.displays" = "Monitore";
 "segment.title.storage" = "Systemfestplatte";
 "segment.title.audio" = "Audio";
@@ -45,6 +46,7 @@
 "spec.memory" = "Speicher";
 "spec.graphics" = "Grafik";
 "spec.display" = "Bildschirm";
+"spec.displays" = "Bildschirme";
 "spec.startup_disk" = "Startvolumen";
 "spec.serial_number" = "Seriennummer";
 "spec.bootloader" = "Bootloader";

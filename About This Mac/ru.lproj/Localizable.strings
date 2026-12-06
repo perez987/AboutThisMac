@@ -13,9 +13,10 @@
 
 /* Segmented Control Titles */
 "segment.title.overview" = "Обзор";
-"segment.title.displays" = "Дисплей";
-"segment.title.storage" = "Накопители";
-"segment.title.audio" = "Аудиоустройства";
+"segment.title.display" = "Дисплей";
+"segment.title.displays" = "Дисплеи";
+"segment.title.storage" = "Диски";
+"segment.title.audio" = "Аудио";
 "segment.title.support" = "Поддержка";
 
 /* Segmented Control Tooltips */
@@ -45,6 +46,7 @@
 "spec.memory" = "Память ";
 "spec.graphics" = "Графика ";
 "spec.display" = "Дисплей ";
+"spec.displays" = "Дисплеи ";
 "spec.startup_disk" = "Загрузочный диск ";
 "spec.serial_number" = "Серийный номер ";
 "spec.bootloader" = "Загрузчик ";

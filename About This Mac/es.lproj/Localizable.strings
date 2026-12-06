@@ -12,6 +12,7 @@
 
 /* Segmented Control Titles */
 "segment.title.overview" = "General";
+"segment.title.display" = "Pantalla";
 "segment.title.displays" = "Pantallas";
 "segment.title.storage" = "Disco de sistema";
 "segment.title.audio" = "Audio";
@@ -44,6 +45,7 @@
 "spec.memory" = "Memoria";
 "spec.graphics" = "Gráficos";
 "spec.display" = "Pantalla";
+"spec.displays" = "Pantallas";
 "spec.startup_disk" = "Disco de arranque";
 "spec.serial_number" = "Número de serie";
 "spec.bootloader" = "Cargador de inicio";

@@ -12,6 +12,7 @@ import SwiftUI
 
 struct OverviewView: View {
     @StateObject private var viewModel = OverviewViewModel()
+    @State private var screenRefreshID = UUID()
     @EnvironmentObject private var appState: AppState
     
     var body: some View {
@@ -49,8 +50,11 @@ struct OverviewView: View {
         .onAppear {
             viewModel.reloadLogo()
         }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didChangeScreenParametersNotification)) { _ in
+            screenRefreshID = UUID()
+        }
     }
-    
+
     // MARK: - Header (logo + OS info)
     
     private var headerSection: some View {
@@ -101,55 +105,52 @@ struct OverviewView: View {
     }
     
     // MARK: - Specs Table
-      
-      private var processorLabelKey: String {
-          #if arch(arm64)
-          return "spec.chip"
-          #else
-          var ret: Int32 = 0
-          var size = MemoryLayout<Int32>.size
-          if sysctlbyname("sysctl.proc_translated", &ret, &size, nil, 0) == 0, ret == 1 {
+          
+          private var processorLabelKey: String {
+              #if arch(arm64)
               return "spec.chip"
+              #else
+              var ret: Int32 = 0
+              var size = MemoryLayout<Int32>.size
+              if sysctlbyname("sysctl.proc_translated", &ret, &size, nil, 0) == 0, ret == 1 {
+                  return "spec.chip"
+              }
+              return "spec.processor"
+              #endif
           }
-          return "spec.processor"
-          #endif
-      }
-      
-      private var specsSection: some View {
-          VStack(alignment: .leading, spacing: 7) {
-              SpecRow(
-                  label: NSLocalizedString(processorLabelKey, comment: "Processor or Chip label"),
-                  value: viewModel.cpu,
-                  tooltip: viewModel.cpuTooltip
-              )
-              SpecRow(
-                  label: NSLocalizedString("spec.memory", comment: "Memory label"),
-                  value: viewModel.ram,
-                  tooltip: viewModel.ramTooltip
-              )
-              SpecRow(
-                  label: NSLocalizedString("spec.graphics", comment: "Graphics label"),
-                  value: viewModel.graphics,
-                  tooltip: viewModel.graphicsTooltip
-              )
-              SpecRow(
-                  label: NSLocalizedString("spec.display", comment: "Display label"),
-                  value: viewModel.display,
-                  tooltip: viewModel.displayTooltip
-              )
-              SpecRow(
-                  label: NSLocalizedString("spec.startup_disk", comment: "Startup Disk label"),
-                  value: viewModel.startupDisk,
-                  tooltip: viewModel.startupDiskTooltip
-              )
-              SerialRow(viewModel: viewModel)
-              SpecRow(
-                  label: NSLocalizedString("spec.bootloader", comment: "Bootloader label"),
-                  value: viewModel.bootloader,
-                  tooltip: viewModel.bootloaderTooltip
-              )
+          
+          private var specsSection: some View {
+              VStack(alignment: .leading, spacing: 7) {
+                  SpecRow(
+                      label: NSLocalizedString(processorLabelKey, comment: "Processor or Chip label"),
+                      value: viewModel.cpu,
+                      tooltip: viewModel.cpuTooltip
+                  )
+                  SpecRow(
+                      label: NSLocalizedString("spec.memory", comment: "Memory label"),
+                      value: viewModel.ram,
+                      tooltip: viewModel.ramTooltip
+                  )
+                  SpecRow(
+                      label: NSLocalizedString("spec.graphics", comment: "Graphics label"),
+                      value: viewModel.graphics,
+                      tooltip: viewModel.graphicsTooltip
+                  )
+                  DisplayRow(tooltip: viewModel.displayTooltip)
+                      .id(screenRefreshID)
+                  SpecRow(
+                      label: NSLocalizedString("spec.startup_disk", comment: "Startup Disk label"),
+                      value: viewModel.startupDisk,
+                      tooltip: viewModel.startupDiskTooltip
+                  )
+                  SerialRow(viewModel: viewModel)
+                  SpecRow(
+                      label: NSLocalizedString("spec.bootloader", comment: "Bootloader label"),
+                      value: viewModel.bootloader,
+                      tooltip: viewModel.bootloaderTooltip
+                  )
+              }
           }
-      }
     
     // MARK: - Footer (buttons + credits)
     
@@ -245,6 +246,46 @@ private struct SerialRow: View {
                 .help(isSerialHidden ? "Show serial number" : "Hide serial number")
             }
             .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+}
+
+private struct DisplayRow: View {
+    let tooltip: String
+    private let labelWidth: CGFloat = 140
+
+    private var displays: [String] {
+        let screens = NSScreen.screens
+        guard !screens.isEmpty else {
+            return [NSLocalizedString("display.built_in", value: "Встроенный дисплей", comment: "Built-in display fallback")]
+        }
+        return screens.map { screen in
+            let name = screen.localizedName
+            let width = Int(screen.frame.width)
+            let height = Int(screen.frame.height)
+            return "\(name) (\(width) x \(height))"
+        }
+    }
+
+    var body: some View {
+        let labelKey = displays.count > 1 ? "spec.displays" : "spec.display"
+        let fallbackLabel = displays.count > 1 ? "Дисплеи" : "Дисплей"
+
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            Text(NSLocalizedString(labelKey, value: fallbackLabel, comment: "Display or Displays label"))
+                .font(.system(size: 13))
+                .foregroundColor(.primary.opacity(0.65))
+                .frame(width: labelWidth, alignment: .trailing)
+
+            VStack(alignment: .leading, spacing: 4) {
+                ForEach(Array(displays.enumerated()), id: \.offset) { _, display in
+                    Text(display)
+                        .font(.system(size: 13))
+                        .foregroundColor(.primary)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .help(tooltip)
         }
     }
 }

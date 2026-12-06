@@ -13,7 +13,8 @@
 
 /* Segmented Control Titles */
 "segment.title.overview" = "Panoramica";
-"segment.title.displays" = "Display";
+"segment.title.display" = "Schermo";
+"segment.title.displays" = "Schermi";
 "segment.title.storage" = "Disco di sistema";
 "segment.title.audio" = "Audio";
 "segment.title.support" = "Supporto";
@@ -44,7 +45,8 @@
 "spec.chip" = "Chip";
 "spec.memory" = "Memoria";
 "spec.graphics" = "Grafica";
-"spec.display" = "Display";
+"spec.display" = "Schermo";
+"spec.displays" = "Schermi";
 "spec.startup_disk" = "Disco di avvio";
 "spec.serial_number" = "Numero di serie";
 "spec.bootloader" = "Bootloader";
