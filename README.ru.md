@@ -11,23 +11,23 @@
 
 | Обзор системы | Дисплей |
 | :---: | :---: |
-| ![Обзор](screenshots/overview.png) | ![Дисплей](screenshots/displays.png) |
+| ![Обзор](Images/overview.png) | ![Дисплей](Images/displays.png) |
 
 | Накопители | Аудиоустройства |
 | :---: | :---: |
-| ![Накопители](screenshots/storage.png) | ![Аудио](screenshots/audio.png) |
+| ![Накопители](Images/storage.png) | ![Аудио](Images/audio.png) |
 
 | Датчики и мощность | Управление охлаждением |
 | :---: | :---: |
-| ![Датчики](screenshots/sensors.png) | ![Охлаждение](screenshots/fan-control.png) |
+| ![Датчики](Images/sensors.png) | ![Охлаждение](Images/fan-control.png) |
 
 | Сеть | Устройства Bluetooth |
 | :---: | :---: |
-| ![Сеть](screenshots/network.png) | ![Bluetooth](screenshots/bluetooth.png) |
+| ![Сеть](Images/network.png) | ![Bluetooth](Images/bluetooth.png) |
 
 | Поддержка | Выбор языка |
 | :---: | :---: |
-| ![Поддержка](screenshots/support.png) | ![Язык](screenshots/language.png) |
+| ![Поддержка](Images/support.png) | ![Язык](Images/language.png) |
 
 ## Основные возможности
 
@@ -53,7 +53,7 @@
 2. Откройте скачанный `.dmg`-файл и перетащите **About This Mac** в папку **Программы (`Applications`)**.
 
 <p align="center">
-  <img src="screenshots/dmg-installer.png" alt="Установщик DMG" width="600">
+  <img src="Images/dmg-installer.png" alt="Установщик DMG" width="600">
 </p>
 
 ## Сборка из исходного кода
@@ -64,13 +64,13 @@
 
 * Xcode (с поддержкой macOS 15 SDK)
 * Python 3 и утилита `dmgbuild`:
-* Установил Python через Homebrew:
+   * Установил Python через Homebrew:
    ```bash
 	brew install pipx
 	pipx ensurepath
     pipx install dmgbuild
   ```
-* Автономная установка Python:
+   * Автономная установка Python:
   ```bash
   pip3 install dmgbuild
   ```

@@ -64,13 +64,13 @@ You can build the `.dmg` installers locally using the included `build.sh` script
 
 * Xcode (with macOS 15 SDK)
 * Python 3 and `dmgbuild`:
-* Python installed via Homebrew:
+   * Python installed via Homebrew:
    ```bash
 	brew install pipx
 	pipx ensurepath
     pipx install dmgbuild
   ```
-* Python standalone installation:
+   * Python standalone installation:
   ```bash
   pip3 install dmgbuild
   ```
