@@ -71,7 +71,37 @@ Anchor Apple & Opus";
 "displays.connection.virtual" = "Виртуальный дисплей";
 "displays.connection.unknown" = "Неизвестный тип";
 
-/* --- Audio Tab General --- */
+/* Displays Popover & Details */
+"displays.no_additional_info" = "Нет дополнительных данных из отчета о системе";
+"display.key.resolution" = "Разрешение";
+"display.key.ui_looks_like" = "Вид интерфейса";
+"display.key.main_display" = "Основной дисплей";
+"display.key.mirror" = "Видеоповтор";
+"display.key.online" = "Онлайн";
+"display.key.rotation" = "Поворот";
+"display.key.auto_brightness" = "Настраивать яркость автоматически";
+"display.key.television" = "Телевизор";
+"display.key.connection_type" = "Тип подключения";
+"display.key.framebuffer_depth" = "Глубина кадрового буфера";
+
+"display.val.yes" = "Да";
+"display.val.no" = "Нет";
+"display.val.off" = "Выкл.";
+"display.val.on" = "Вкл.";
+"display.val.supported" = "Поддерживается";
+
+"gpu.section_title" = "Графика";
+"gpu.key.chipset_model" = "Модель чипсета";
+"gpu.key.type" = "Тип";
+"gpu.key.bus" = "Шина";
+"gpu.key.cores" = "Общее количество ядер";
+"gpu.key.vendor" = "Производитель";
+"gpu.key.metal" = "Поддержка Metal";
+"gpu.key.vram" = "Видеопамять (VRAM)";
+"gpu.key.device_id" = "ID устройства";
+"gpu.key.revision_id" = "ID ревизии";
+
+/* Audio Tab General */
 "audio.output" = "Выход";
 "audio.input" = "Вход";
 "audio.input_and_output" = "Выход и вход";
@@ -91,7 +121,8 @@ Anchor Apple & Opus";
 "External Headphones" = "Внешние наушники";
 "Mac mini Speakers" = "Динамик Mac mini";
 "virtual_device" = "Виртуальное устройство";
-/* --- Audio Specs & Devices --- */
+
+/* Audio Specs & Devices */
 "audio.spec.transport" = "Транспорт";
 "audio.spec.driver" = "Драйвер";
 "audio.spec.product" = "Продукт";
@@ -114,16 +145,17 @@ Anchor Apple & Opus";
 /* Support Network */
 "segment.title.network" = "Сеть";
 "segment.tooltip.network" = "Информация о сетевых интерфейсах";
+"network.title" = "Сеть";
 "network.connected_status" = "Подключено";
 "network.disconnected" = "Отключено";
 "network.unknown" = "Неизвестно";
+"network.mac_address" = "MAC-адрес:";
 "network.ip_address" = "IP-адрес:";
 "network.subnet_mask" = "Маска подсети:";
 "network.router" = "Маршрутизатор:";
 "network.dns" = "DNS-серверы:";
 "network.wifi_channel" = "Канал Wi-Fi:";
 "network.wifi_txrate" = "Скорость связи:";
-"network.title" = "Сеть";
 "network.download" = "Загрузка";
 "network.upload" = "Отправка";
 "network.per_sec" = "/с";
@@ -131,7 +163,6 @@ Anchor Apple & Opus";
 "network.driver" = "Драйвер:";
 "network.link_speed" = "Скорость соединения:";
 "network.ipv6_address" = "Адрес IPv6:";
-"network.mac_address" = "MAC-адрес:";
 "network.wifi_ssid" = "Сеть Wi-Fi:";
 "network.wifi_phymode" = "Режим PHY:";
 "network.wifi_signal" = "Сигнал / Шум:";

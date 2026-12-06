@@ -67,9 +67,39 @@ Anchor Apple & Opus";
 "displays.unknown" = "";
 "displays.connection.virtual" = "Virtual display";
 "displays.connection.unknown" = "Unknown type";
+
+/* Displays Popover & Details */
+"displays.no_additional_info" = "No additional system report data available";
+"display.key.resolution" = "Resolution";
+"display.key.ui_looks_like" = "UI Looks like";
+"display.key.main_display" = "Main Display";
+"display.key.mirror" = "Mirror";
+"display.key.online" = "Online";
+"display.key.rotation" = "Rotation";
+"display.key.auto_brightness" = "Automatically Adjust Brightness";
+"display.key.television" = "Television";
+"display.key.connection_type" = "Connection Type";
+"display.key.framebuffer_depth" = "Framebuffer Depth";
+
+"display.val.yes" = "Yes";
+"display.val.no" = "No";
+"display.val.off" = "Off";
+"display.val.on" = "On";
+"display.val.supported" = "Supported";
+
+"gpu.section_title" = "Graphics";
+"gpu.key.chipset_model" = "Chipset Model";
+"gpu.key.type" = "Type";
+"gpu.key.bus" = "Bus";
+"gpu.key.cores" = "Total Number of Cores";
+"gpu.key.vendor" = "Vendor";
+"gpu.key.metal" = "Metal Support";
+"gpu.key.vram" = "VRAM";
+"gpu.key.device_id" = "Device ID";
+"gpu.key.revision_id" = "Revision ID";
 "button.displays_settings" = "Displays Preferences…";
 
-/* --- Audio Tab General --- */
+/* Audio Tab General */
 "audio.output" = "Output";
 "audio.input" = "Input";
 "audio.input_and_output" = "Output and Input";
@@ -89,7 +119,8 @@ Anchor Apple & Opus";
 "External Headphones" = "External Headphones";
 "Mac mini Speakers" = "Mac mini Speakers";
 "virtual_device" = "Virtual Device";
-/* --- Audio Specs & Devices --- */
+
+/* Audio Specs & Devices */
 "audio.spec.transport" = "Transport";
 "audio.spec.driver" = "Driver";
 "audio.spec.product" = "Product";
@@ -112,16 +143,17 @@ Anchor Apple & Opus";
 /* Support Network */
 "segment.title.network" = "Network";
 "segment.tooltip.network" = "Network interface configuration information";
+"network.title" = "Network";
 "network.connected_status" = "Connected";
 "network.disconnected" = "Disconnected";
 "network.unknown" = "Unknown";
+"network.mac_address" = "MAC Address:";
 "network.ip_address" = "IP Address:";
 "network.subnet_mask" = "Subnet Mask:";
 "network.router" = "Router:";
 "network.dns" = "DNS Servers:";
 "network.wifi_channel" = "Wi-Fi Channel:";
 "network.wifi_txrate" = "Tx Rate:";
-"network.title" = "Network";
 "network.download" = "Download";
 "network.upload" = "Upload";
 "network.per_sec" = "/s";
@@ -129,7 +161,6 @@ Anchor Apple & Opus";
 "network.driver" = "Driver:";
 "network.link_speed" = "Link Speed:";
 "network.ipv6_address" = "IPv6 Address:";
-"network.mac_address" = "MAC Address:";
 "network.wifi_ssid" = "Wi-Fi Network:";
 "network.wifi_phymode" = "PHY Mode:";
 "network.wifi_signal" = "Signal / Noise:";
