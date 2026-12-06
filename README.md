@@ -61,14 +61,6 @@ A native macOS utility styled after the classic "About This Mac" window, expande
   <img src="screenshots/dmg-installer.png" alt="DMG Installer" width="600">
 </p>
 
-### First Launch (Gatekeeper)
-Because this app is not notarized with a paid Apple Developer certificate, macOS may block it on first launch:
-* **Option 1 (System Settings):** Open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway**.
-* **Option 2 (Terminal):** Remove the quarantine attribute by running:
-  ```bash
-  xattr -cr "/Applications/About This Mac.app"
-  ```
-
 ---
 
 ## Building from Source
