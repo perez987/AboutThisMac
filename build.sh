@@ -7,7 +7,7 @@ NOTARY_PROFILE="AC_PASSWORD"
 PROJECT_DIR="$(cd "$(dirname "$0")" && pwd)"
 APP_NAME="About This Mac"
 SCHEME_NAME="About This Mac"
-BUILD_DIR="$PROJECT_DIR/build_output"
+BUILD_DIR="$PROJECT_DIR/Build"
 
 if [ $# -eq 0 ] && [ -z "${MACSENSE_ARCH:-}" ]; then
     TARGETS=("arm64" "x86_64" "universal")
@@ -40,6 +40,18 @@ build_target() {
     echo "=================================================================="
     echo "🚀 [1/3] Archiving $APP_NAME ($MACSENSE_ARCH -> [$ARCHS_FLAG])..."
     echo "=================================================================="
+    
+    SIGN_FLAGS=()
+    if [ -z "$SIGN_IDENTITY" ] || [ "${GITHUB_EVENT_NAME:-}" = "pull_request" ]; then
+        SIGN_FLAGS=(
+            CODE_SIGN_STYLE=Manual
+            CODE_SIGN_IDENTITY=""
+            CODE_SIGNING_REQUIRED=NO
+            CODE_SIGNING_ALLOWED=NO
+            DEVELOPMENT_TEAM=""
+        )
+    fi
+    
     xcodebuild archive \
       -project "$PROJECT_DIR/${APP_NAME}.xcodeproj" \
       -scheme "$SCHEME_NAME" \
