@@ -171,10 +171,10 @@ struct StorageView: View {
             
             Text(formattedFS)
                 .font(.system(size: 10, weight: .bold))
-                .foregroundColor(.primary)
+                .foregroundColor(.primary.opacity(0.55))
                 .padding(.horizontal, 6)
                 .padding(.vertical, 2)
-                .background(.quaternary, in: Capsule())
+//                .background(.quaternary, in: Capsule())
             
             VStack(spacing: 6) {
                 ProgressView(value: min(percentValue, 1.0), total: 1.0)
