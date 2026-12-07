@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import AppKit
 import IOKit
 import DiskArbitration
 
@@ -75,6 +76,13 @@ final class HCDriveManager: ObservableObject, @unchecked Sendable {
     init() {
         Task {
             await reloadDrives()
+        }
+        // Keep the list (and the sidebar's Storage/Storages title) current as volumes come and go.
+        let workspaceCenter = NSWorkspace.shared.notificationCenter
+        for name in [NSWorkspace.didMountNotification, NSWorkspace.didUnmountNotification] {
+            workspaceCenter.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
+                Task { @MainActor in self?.reloadDrives() }
+            }
         }
     }
     

@@ -101,6 +101,33 @@ Anchor Apple & Opus";
 "gpu.key.device_id" = "ID устройства";
 "gpu.key.revision_id" = "ID ревизии";
 
+/* Additional Display & Adapter keys */
+"display.key.serial_number" = "Серийный номер дисплея";
+"display.key.mirror_status" = "Статус видеоповтора";
+"display.key.display_type" = "Тип дисплея";
+"display.key.adapter_type" = "Тип адаптера";
+"display.key.adapter_firmware" = "Версия прошивки адаптера";
+"display.key.ambient_brightness" = "Автоматическая яркость";
+"display.key.true_tone" = "True Tone";
+"display.key.hdr" = "HDR";
+"display.key.refresh_rate" = "Частота обновления";
+
+/* Additional GPU & eGPU keys */
+"gpu.key.slot" = "Слот";
+"gpu.key.pcie_lane_width" = "Ширина канала PCIe";
+"gpu.key.rom_revision" = "Версия ROM";
+"gpu.key.vbios_version" = "Версия VBIOS";
+"gpu.key.efi_driver" = "Версия драйвера EFI";
+"gpu.key.auto_switching" = "Автопереключение графики";
+"gpu.key.ejectable" = "Извлекаемый GPU";
+"gpu.key.gmux_version" = "Версия gMux";
+
+/* Additional Values */
+"display.val.built_in" = "Встроенный";
+"display.val.external" = "Внешний";
+"display.val.hardware_mirror" = "Аппаратный видеоповтор";
+"display.val.software_mirror" = "Программный видеоповтор";
+
 /* Audio Tab General */
 "audio.output" = "Выход";
 "audio.input" = "Вход";

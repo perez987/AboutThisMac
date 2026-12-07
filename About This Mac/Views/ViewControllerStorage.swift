@@ -16,10 +16,6 @@ struct StorageView: View {
     @State private var isAnimated = false
     @State private var currentDriveIndex: Int = 0
     
-    // For tracking two-finger swipes on the trackpad
-    @State private var scrollMonitor: Any?
-    @State private var lastSwipeTime: Date = .distantPast
-    
     var body: some View {
         VStack(spacing: 0) {
             if driveManager.drives.isEmpty {
@@ -29,22 +25,13 @@ struct StorageView: View {
                 Spacer()
                 
                 HStack(spacing: 16) {
-                    // Left shift arrow
-                    Button(action: previousDrive) {
-                        Image(systemName: "chevron.left")
-                            .font(.system(size: 16, weight: .bold))
-                            .foregroundColor(currentDriveIndex == 0 ? Color.secondary.opacity(0.2) : Color.primary)
-                            .frame(width: 28, height: 28)
-                            .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .disabled(currentDriveIndex == 0)
+                    chevronButton("chevron.left", enabled: currentDriveIndex > 0, action: previousDrive)
                     
                     // Display area for the current storage card
                     ZStack {
                         ForEach(Array(driveManager.drives.enumerated()), id: \.element.id) { index, drive in
                             if index == currentDriveIndex {
-                                driveCard(drive: drive, index: index)
+                                driveCard(drive: drive)
                                     .transition(.asymmetric(
                                         insertion: .move(edge: .trailing).combined(with: .opacity),
                                         removal: .move(edge: .leading).combined(with: .opacity)
@@ -53,30 +40,9 @@ struct StorageView: View {
                         }
                     }
                     .frame(width: 295)
-                    .contentShape(Rectangle())
-                    .gesture(
-                        // Dragging with a mouse or with one finger while pressing down
-                        DragGesture(minimumDistance: 20, coordinateSpace: .local)
-                            .onEnded { value in
-                                guard driveManager.drives.count > 1 else { return }
-                                if value.translation.width < -30 {
-                                    nextDrive()
-                                } else if value.translation.width > 30 {
-                                    previousDrive()
-                                }
-                            }
-                    )
+                    .pagingSwipe(dragMinimumDistance: 20, dragThreshold: 30, onPrevious: previousDrive, onNext: nextDrive)
                     
-                    // Right shift arrow
-                    Button(action: nextDrive) {
-                        Image(systemName: "chevron.right")
-                            .font(.system(size: 16, weight: .bold))
-                            .foregroundColor(currentDriveIndex == driveManager.drives.count - 1 ? Color.secondary.opacity(0.2) : Color.primary)
-                            .frame(width: 28, height: 28)
-                            .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .disabled(currentDriveIndex == driveManager.drives.count - 1)
+                    chevronButton("chevron.right", enabled: currentDriveIndex < driveManager.drives.count - 1, action: nextDrive)
                 }
                 .padding(.horizontal, 8)
                 // Page indicator below the disc
@@ -106,10 +72,6 @@ struct StorageView: View {
             withAnimation(.easeOut(duration: 0.2)) {
                 isAnimated = true
             }
-            setupTrackpadSwipe()
-        }
-        .onDisappear {
-            removeTrackpadSwipe()
         }
         .onChange(of: driveManager.drives) {
             if currentDriveIndex >= driveManager.drives.count {
@@ -118,7 +80,19 @@ struct StorageView: View {
         }
     }
     
-    // MARK: - Navigation & Trackpad Swipe
+    // MARK: - Navigation
+    
+    private func chevronButton(_ systemName: String, enabled: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: systemName)
+                .font(.system(size: 16, weight: .bold))
+                .foregroundColor(enabled ? Color.primary : Color.secondary.opacity(0.2))
+                .frame(width: 28, height: 28)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(!enabled)
+    }
     
     private func previousDrive() {
         guard currentDriveIndex > 0 else { return }
@@ -134,35 +108,9 @@ struct StorageView: View {
         }
     }
     
-    private func setupTrackpadSwipe() {
-        guard scrollMonitor == nil else { return }
-        scrollMonitor = NSEvent.addLocalMonitorForEvents(matching: .scrollWheel) { event in
-            guard driveManager.drives.count > 1 else { return event }
-            
-            if abs(event.scrollingDeltaX) > abs(event.scrollingDeltaY) && abs(event.scrollingDeltaX) > 15 {
-                let now = Date()
-                if now.timeIntervalSince(lastSwipeTime) > 0.35 {
-                    lastSwipeTime = now
-                    if event.scrollingDeltaX < 0 {
-                        nextDrive()
-                    } else {
-                        previousDrive()
-                    }
-                }
-            }
-            return event
-        }
-    }
-    
-    private func removeTrackpadSwipe() {
-        if let monitor = scrollMonitor {
-            NSEvent.removeMonitor(monitor)
-            scrollMonitor = nil
-        }
-    }
     // Storage drive card component
     @ViewBuilder
-    private func driveCard(drive: DriveItem, index: Int) -> some View {
+    private func driveCard(drive: DriveItem) -> some View {
         let percentValue = Double(drive.percentage) / 100.0
         
         let tintColor: Color = {
@@ -276,4 +224,3 @@ class ViewControllerStorage: NSViewController {
         ])
     }
 }
-

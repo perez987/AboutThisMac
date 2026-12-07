@@ -18,23 +18,23 @@
 
 | Обзор системы | Дисплей |
 | :---: | :---: |
-| ![Обзор](Images/overview.png) | ![Дисплей](Images/displays.png) |
+| ![Обзор](Images/Russian/overview.png) | ![Дисплей](Images/Russian/displays.png) |
 
 | Накопители | Аудиоустройства |
 | :---: | :---: |
-| ![Накопители](Images/storage.png) | ![Аудио](Images/audio.png) |
+| ![Накопители](Images/Russian/storage.png) | ![Аудио](Images/Russian/audio.png) |
 
 | Датчики и мощность | Управление охлаждением |
 | :---: | :---: |
-| ![Датчики](Images/sensors.png) | ![Охлаждение](Images/fan-control.png) |
+| ![Датчики](Images/Russian/sensors.png) | ![Охлаждение](Images/Russian/fan-control.png) |
 
 | Сеть | Устройства Bluetooth |
 | :---: | :---: |
-| ![Сеть](Images/network.png) | ![Bluetooth](Images/bluetooth.png) |
+| ![Сеть](Images/Russian/network.png) | ![Bluetooth](Images/Russian/bluetooth.png) |
 
 | Поддержка | Выбор языка |
 | :---: | :---: |
-| ![Поддержка](Images/support.png) | ![Язык](Images/language.png) |
+| ![Поддержка](Images/Russian/support.png) | ![Язык](Images/Russian/language.png) |
 
 ## Основные возможности
 
@@ -62,7 +62,7 @@
 Приложение и `.dmg` подписаны сертификатом Developer ID и нотаризованы Apple, поэтому приложение открывается обычным образом, без предупреждений Gatekeeper.
 
 <p align="center">
-  <img src="Images/dmg-installer.png" alt="Установщик DMG" width="600">
+  <img src="Images/Russian/dmg-installer.png" alt="Установщик DMG" width="600">
 </p>
 
 ## Сборка из исходного кода

@@ -15,6 +15,7 @@
 		58B988D426D7ABFE0092EC5B /* ViewControllerDisplays.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58B988D326D7ABFE0092EC5B /* ViewControllerDisplays.swift */; };
 		58B988D926D7ACD80092EC5B /* ViewControllerStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58B988D626D7ACD70092EC5B /* ViewControllerStorage.swift */; };
 		58B988DA26D7ACD80092EC5B /* ViewControllerSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58B988D726D7ACD80092EC5B /* ViewControllerSupport.swift */; };
+		5A9E1C0F2F00000200ABCDEF /* PagingSwipeModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A9E1C0F2F00000100ABCDEF /* PagingSwipeModifier.swift */; };
 		72E686C32862453700B8316D /* Reachability.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72E686C22862453700B8316D /* Reachability.swift */; };
 		9664A9132BECC81D00B5E306 /* SystemFunctions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9664A9122BECC81D00B5E306 /* SystemFunctions.swift */; };
 		A32E77EC30B88FF600F446A7 /* com.opusit.About-This-Mac.FanHelper in CopyFiles */ = {isa = PBXBuildFile; fileRef = A32E77D830B87E3900F446A7 /* com.opusit.About-This-Mac.FanHelper */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
@@ -120,6 +121,7 @@
 		58B988D326D7ABFE0092EC5B /* ViewControllerDisplays.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewControllerDisplays.swift; sourceTree = "<group>"; };
 		58B988D626D7ACD70092EC5B /* ViewControllerStorage.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ViewControllerStorage.swift; sourceTree = "<group>"; };
 		58B988D726D7ACD80092EC5B /* ViewControllerSupport.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ViewControllerSupport.swift; sourceTree = "<group>"; };
+		5A9E1C0F2F00000100ABCDEF /* PagingSwipeModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PagingSwipeModifier.swift; sourceTree = "<group>"; };
 		72E686C22862453700B8316D /* Reachability.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reachability.swift; sourceTree = "<group>"; };
 		9664A9122BECC81D00B5E306 /* SystemFunctions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemFunctions.swift; sourceTree = "<group>"; };
 		A305E42F30756F1500A99956 /* Appicon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = Appicon.icon; sourceTree = "<group>"; };
@@ -264,6 +266,7 @@
 				VCAUDIO0000000000000002 /* ViewControllerAudio.swift */,
 				A37293F230BEECDB00F680C9 /* ViewControllerBluetooth.swift */,
 				58B988D326D7ABFE0092EC5B /* ViewControllerDisplays.swift */,
+				5A9E1C0F2F00000100ABCDEF /* PagingSwipeModifier.swift */,
 				A33D18DE3088D53700A78057 /* ViewControllerNetwork.swift */,
 				58B988D626D7ACD70092EC5B /* ViewControllerStorage.swift */,
 				58B988D726D7ACD80092EC5B /* ViewControllerSupport.swift */,
@@ -453,6 +456,7 @@
 				58B988D926D7ACD80092EC5B /* ViewControllerStorage.swift in Sources */,
 				58B988DA26D7ACD80092EC5B /* ViewControllerSupport.swift in Sources */,
 				58B988D426D7ABFE0092EC5B /* ViewControllerDisplays.swift in Sources */,
+				5A9E1C0F2F00000200ABCDEF /* PagingSwipeModifier.swift in Sources */,
 				A39D9D11306435DB00D94BFB /* ContentView.swift in Sources */,
 				D903343B2F7F00AE000528E8 /* HCAudio.swift in Sources */,
 				VCAUDIO0000000000000001 /* ViewControllerAudio.swift in Sources */,
@@ -598,7 +602,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 002;
+				CURRENT_PROJECT_VERSION = 003;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = ER43ZD2S4U;
 				ENABLE_APP_SANDBOX = NO;
@@ -621,7 +625,7 @@
 					"$(SDKROOT)/usr/lib/swift",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 15.6;
-				MARKETING_VERSION = 2.0.0;
+				MARKETING_VERSION = 2.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.opusit.About-This-Mac";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -648,7 +652,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 002;
+				CURRENT_PROJECT_VERSION = 003;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = ER43ZD2S4U;
 				ENABLE_APP_SANDBOX = NO;
@@ -671,7 +675,7 @@
 					"$(SDKROOT)/usr/lib/swift",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 15.6;
-				MARKETING_VERSION = 2.0.0;
+				MARKETING_VERSION = 2.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.opusit.About-This-Mac";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";

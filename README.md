@@ -14,25 +14,45 @@ Although it is based on my project—which is quite evident—it has managed to 
 
 ## Screenshots
 
-| System Overview | Displays |
-| :---: | :---: |
-| ![Overview](Images/overview.png) | ![Displays](Images/displays.png) |
+| System Overview |
+| :---: |
+| ![Overview](Images/Overview.png) | 
 
-| Storage | Audio Devices |
+| Displays |  |
 | :---: | :---: |
-| ![Storage](Images/storage.png) | ![Audio](Images/audio.png) |
+| ![Overview](Images/Displays1.png) | ![Displays](Images/Displays2.png) |
 
-| Sensors & Power | Custom Fan Curve Control |
+| Disks |  |
 | :---: | :---: |
-| ![Sensors](Images/sensors.png) | ![Fan Control](Images/fan-control.png) |
+| ![Storage](Images/Disk1.png) | ![Audio](Images/Disk2.png) |
 
-| Network | Bluetooth Devices |
-| :---: | :---: |
-| ![Network](Images/network.png) | ![Bluetooth](Images/bluetooth.png) |
+| Audio |
+| :---: |
+| ![Overview](Images/Audio.png) | 
 
-| Support | Language Switcher |
-| :---: | :---: |
-| ![Support](Images/support.png) | ![Language](Images/language.png) |
+| Sensors & Power |
+| :---: |
+| ![Sensors](Images/Sensors.png) |
+
+| Network |
+| :---: |
+| ![Network](Images/Network.png) |
+
+| Bluetooth Devices |
+| :---: |
+| ![Bluetooth](Images/Bluetooth.png) |
+
+| Popover |
+| :---: |
+| ![Bluetooth](Images/Popover.png) |
+
+| Support |
+| :---: |
+| ![Support](Images/Support.png) |
+
+| Language Switcher |
+| :---: |
+| ![Support](Images/Languages.png) |
 
 ## Features
 
@@ -57,10 +77,10 @@ Although it is based on my project—which is quite evident—it has managed to 
    * `About This Mac-vX.X.X-universal.dmg` — **Universal** build (compatible with all Macs)
 2. Open the downloaded `.dmg` file and drag **About This Mac** into your **Applications** folder.
 
-The app and the `.dmg` are signed with a Developer ID certificate and notarized by Apple, so the app opens normally with no Gatekeeper warnings.
+The app and the `.dmg` are signed with a Developer ID certificate and notarized by Apple, so the app opens with no Gatekeeper warnings.
 
 <p align="center">
-  <img src="Images/dmg-installer.png" alt="DMG Installer" width="600">
+  <img src="Images/DMG-finder.png" alt="DMG installer" width="600">
 </p>
 
 ## Building from Source

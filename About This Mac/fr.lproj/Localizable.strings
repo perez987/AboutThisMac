@@ -97,6 +97,33 @@ Anchor Apple & Opus";
 "gpu.key.device_id" = "Identifiant du périphérique";
 "gpu.key.revision_id" = "Identifiant de révision";
 
+/* Additional Display & Adapter keys */
+"display.key.serial_number" = "Numéro de série du moniteur";
+"display.key.mirror_status" = "État de la recopie vidéo";
+"display.key.display_type" = "Type de moniteur";
+"display.key.adapter_type" = "Type d’adaptateur";
+"display.key.adapter_firmware" = "Version du programme interne de l’adaptateur";
+"display.key.ambient_brightness" = "Luminosité ambiante activée";
+"display.key.true_tone" = "True Tone";
+"display.key.hdr" = "HDR";
+"display.key.refresh_rate" = "Taux de rafraîchissement";
+
+/* Additional GPU & eGPU keys */
+"gpu.key.slot" = "Logement";
+"gpu.key.pcie_lane_width" = "Largeur de voie PCIe";
+"gpu.key.rom_revision" = "Révision de la ROM";
+"gpu.key.vbios_version" = "Version du VBIOS";
+"gpu.key.efi_driver" = "Version du gestionnaire EFI";
+"gpu.key.auto_switching" = "Permutation automatique du graphisme";
+"gpu.key.ejectable" = "GPU éjectable";
+"gpu.key.gmux_version" = "Version gMux";
+
+/* Additional Values */
+"display.val.built_in" = "Intégré";
+"display.val.external" = "Externe";
+"display.val.hardware_mirror" = "Recopie matérielle";
+"display.val.software_mirror" = "Recopie logicielle";
+
 /* Onglet Audio */
 "audio.output" = "Sortie";
 "audio.input" = "Entrée";

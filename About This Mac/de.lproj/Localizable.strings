@@ -98,6 +98,33 @@ Anchor Apple & Opus";
 "gpu.key.device_id" = "Geräte-ID";
 "gpu.key.revision_id" = "Versions-ID";
 
+/* Additional Display & Adapter keys */
+"display.key.serial_number" = "Display-Seriennummer";
+"display.key.mirror_status" = "Synchronisierungsstatus";
+"display.key.display_type" = "Display-Typ";
+"display.key.adapter_type" = "Adaptertyp";
+"display.key.adapter_firmware" = "Adapter-Firmwareversion";
+"display.key.ambient_brightness" = "Umgebungshelligkeit aktiviert";
+"display.key.true_tone" = "True Tone";
+"display.key.hdr" = "HDR";
+"display.key.refresh_rate" = "Bildwiederholrate";
+
+/* Additional GPU & eGPU keys */
+"gpu.key.slot" = "Steckplatz";
+"gpu.key.pcie_lane_width" = "PCIe-Lane-Breite";
+"gpu.key.rom_revision" = "ROM-Version";
+"gpu.key.vbios_version" = "VBIOS-Version";
+"gpu.key.efi_driver" = "EFI-Treiberversion";
+"gpu.key.auto_switching" = "Automatischer Wechsel der Grafikmodi";
+"gpu.key.ejectable" = "GPU auswerfbar";
+"gpu.key.gmux_version" = "gMux-Version";
+
+/* Additional Values */
+"display.val.built_in" = "Integriert";
+"display.val.external" = "Extern";
+"display.val.hardware_mirror" = "Hardware-Synchronisation";
+"display.val.software_mirror" = "Software-Synchronisation";
+
 /* Audio tab */
 "audio.output" = "Ausgang";
 "audio.input" = "Eingang";

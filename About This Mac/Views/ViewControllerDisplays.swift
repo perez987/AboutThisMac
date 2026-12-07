@@ -24,7 +24,6 @@ struct DisplayInfo: Identifiable {
     let refreshRate: String
     let image: NSImage
     let detailedInfo: [DisplayDetailItem]
-    let gpuInfo: [DisplayDetailItem]
 }
 
 // MARK: - View Model
@@ -32,128 +31,153 @@ struct DisplayInfo: Identifiable {
 @MainActor
 enum DisplaysViewModel {
     
-    static func buildDisplayList() -> [DisplayInfo] {
-        let screens = NSScreen.screens
-        let hasBuiltIn = screens.contains { screen in
-            if let id = screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? CGDirectDisplayID {
-                return CGDisplayIsBuiltin(id) == 1
-            }
-            return false
-        }
-        
-        let rawProfilerText = HCDisplay.shared.getDispInfo()
-        let fullGraphicsText = HardwareCollector.shared.getCachedFileContent(InitGlobVar.scrFilePath) ?? ""
-        let gpuDetails = parseGPUDetails(from: fullGraphicsText)
-        
-        var result: [DisplayInfo] = []
-        
-        for (index, screen) in screens.enumerated() {
-            guard let displayID = screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? CGDirectDisplayID else {
-                continue
-            }
-            
-            let rawName = screen.localizedName
-            var name = rawName
-            let lowerName = name.lowercased()
-            
-            if lowerName.contains("sidecar") || lowerName.contains("ipad") {
-                name = "Sidecar Display"
-            }
-            
-            var width = Int(screen.frame.width)
-            var height = Int(screen.frame.height)
-            var refreshString = "60 Hz"
-            
-            if let mode = CGDisplayCopyDisplayMode(displayID) {
-                let scale = screen.backingScaleFactor
-                width = Int(Double(mode.pixelWidth) / scale)
-                height = Int(Double(mode.pixelHeight) / scale)
-                if mode.refreshRate > 0 {
-                    refreshString = String(format: "%.0f Hz", mode.refreshRate)
-                }
-            }
-            let resolutionString = "\(width) x \(height)"
-            
-            let finalImage = displayImage(
-                for: name,
-                rawName: rawName,
-                index: index,
-                hasBuiltIn: hasBuiltIn
-            )
-            
-            let details = parseDetails(for: rawName, from: rawProfilerText)
-            
-            result.append(DisplayInfo(
-                id: displayID,
-                name: name,
-                resolution: resolutionString,
-                refreshRate: refreshString,
-                image: finalImage,
-                detailedInfo: details,
-                gpuInfo: gpuDetails
-            ))
-        }
-        
-        return result
+    /// Every connected display, main display first. Unlike `NSScreen.screens` this also
+    /// includes displays that mirror another one (e.g. an iPad in Sidecar mirror mode),
+    /// which have no `NSScreen` of their own.
+    static func onlineDisplayIDs() -> [CGDirectDisplayID] {
+        var ids = [CGDirectDisplayID](repeating: 0, count: 32)
+        var count: UInt32 = 0
+        guard CGGetOnlineDisplayList(UInt32(ids.count), &ids, &count) == .success else { return [] }
+        let online = ids.prefix(Int(count))
+        let main = CGMainDisplayID()
+        return online.filter { $0 == main } + online.filter { $0 != main }
     }
     
-    private static func parseDetails(for displayName: String, from rawText: String) -> [DisplayDetailItem] {
-        let lines = rawText.components(separatedBy: .newlines)
-        var capturing = false
-        var details: [DisplayDetailItem] = []
+    static func buildDisplayList() -> [DisplayInfo] {
+        let screensByID: [CGDirectDisplayID: NSScreen] = Dictionary(
+            NSScreen.screens.compactMap { screen in
+                (screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? CGDirectDisplayID).map { ($0, screen) }
+            },
+            uniquingKeysWith: { first, _ in first }
+        )
+        let displayIDs = onlineDisplayIDs()
+        let sections = profilerSections(trimmedLines(HCDisplay.shared.getDispInfo()))
+        var usedSections = Set<Int>()
         
-        for line in lines {
-            let trimmed = line.trimmingCharacters(in: .whitespaces)
-            if trimmed.isEmpty { continue }
+        return displayIDs.map { displayID in
+            let screen = screensByID[displayID]
+            let isBuiltIn = CGDisplayIsBuiltin(displayID) != 0
+            let sectionIndex = matchSection(
+                for: displayID,
+                screenName: screen?.localizedName,
+                isBuiltIn: isBuiltIn,
+                in: sections,
+                allowFallback: sections.count == displayIDs.count,
+                used: &usedSections
+            )
+            let section = sectionIndex.map { sections[$0] }
             
-            if trimmed.hasSuffix(":") && !trimmed.contains(": ") {
-                let sectionTitle = String(trimmed.dropLast())
-                if sectionTitle.lowercased() == displayName.lowercased() {
-                    capturing = true
-                    continue
-                } else if capturing {
-                    break
+            // Mirrored displays have no NSScreen, so their name comes from system_profiler.
+            let rawName = screen?.localizedName ?? section?.name
+                ?? NSLocalizedString("segment.title.display", comment: "Display name fallback")
+            let lowerName = rawName.lowercased()
+            let name = lowerName.contains("sidecar") || lowerName.contains("ipad") ? "Sidecar Display" : rawName
+            
+            var resolution = screen.map { "\(Int($0.frame.width)) x \(Int($0.frame.height))" } ?? ""
+            var refreshRate = "60 Hz"
+            if let mode = CGDisplayCopyDisplayMode(displayID) {
+                resolution = "\(mode.width) x \(mode.height)"
+                if mode.refreshRate > 0 {
+                    refreshRate = String(format: "%.0f Hz", mode.refreshRate)
                 }
             }
             
-            if capturing {
-                let parts = trimmed.split(separator: ":", maxSplits: 1)
-                if parts.count == 2 {
-                    let key = localizeKey(String(parts[0]).trimmingCharacters(in: .whitespaces))
-                    let value = localizeValue(String(parts[1]).trimmingCharacters(in: .whitespaces))
-                    details.append(DisplayDetailItem(key: key, value: value))
-                }
+            return DisplayInfo(
+                id: displayID,
+                name: name,
+                resolution: resolution,
+                refreshRate: refreshRate,
+                image: displayImage(for: name, rawName: rawName, isBuiltIn: isBuiltIn),
+                detailedInfo: section?.lines.compactMap(detailItem(from:)) ?? []
+            )
+        }
+    }
+    
+    /// One display's block in the `system_profiler` output: its header name and its `key: value` lines.
+    private struct ProfilerSection {
+        let name: String
+        let lines: [String]
+        
+        func has(_ key: String, containing value: String) -> Bool {
+            lines.contains { $0.hasPrefix(key + ":") && $0.localizedCaseInsensitiveContains(value) }
+        }
+    }
+    
+    /// Splits the trimmed "Displays:" block into one section per display header (`Name:`).
+    private static func profilerSections(_ lines: [String]) -> [ProfilerSection] {
+        var sections: [ProfilerSection] = []
+        var name: String?
+        var body: [String] = []
+        for line in lines {
+            if line.hasSuffix(":") && !line.contains(": ") {
+                if let name { sections.append(ProfilerSection(name: name, lines: body)) }
+                name = String(line.dropLast())
+                body = []
+            } else if name != nil {
+                body.append(line)
             }
         }
-        
-        return details
+        if let name { sections.append(ProfilerSection(name: name, lines: body)) }
+        return sections
+    }
+    
+    /// Finds the profiler section describing `displayID`. The built-in panel is matched by type
+    /// (NSScreen calls it "Built-in Retina Display", system_profiler "Color LCD"), other screens
+    /// by name, and mirrored displays (no NSScreen) by their mirror status.
+    private static func matchSection(
+        for displayID: CGDirectDisplayID,
+        screenName: String?,
+        isBuiltIn: Bool,
+        in sections: [ProfilerSection],
+        allowFallback: Bool,
+        used: inout Set<Int>
+    ) -> Int? {
+        let free = sections.indices.filter { !used.contains($0) }
+        var match: Int?
+        if isBuiltIn {
+            match = free.first { sections[$0].has("Connection Type", containing: "Internal") || sections[$0].has("Display Type", containing: "Built-in") }
+        }
+        if match == nil, let screenName {
+            match = free.first { sections[$0].name.caseInsensitiveCompare(screenName) == .orderedSame }
+        }
+        if match == nil, CGDisplayMirrorsDisplay(displayID) != kCGNullDirectDisplay {
+            match = free.first { sections[$0].has("Mirror Status", containing: "Hardware Mirror") || sections[$0].has("Mirror Status", containing: "Software Mirror") }
+        }
+        // Only guess by order when the cached profiler output still lists exactly these displays.
+        if match == nil, allowFallback {
+            match = free.first
+        }
+        if let match { used.insert(match) }
+        return match
+    }
+    
+    /// Non-empty lines of `text`, trimmed of surrounding whitespace.
+    private static func trimmedLines(_ text: String) -> [String] {
+        text.components(separatedBy: .newlines)
+            .map { $0.trimmingCharacters(in: .whitespaces) }
+            .filter { !$0.isEmpty }
+    }
+    
+    /// A localized `key: value` item from one trimmed profiler line, or nil if the line has no value.
+    private static func detailItem(from line: String) -> DisplayDetailItem? {
+        let parts = line.split(separator: ":", maxSplits: 1)
+        guard parts.count == 2 else { return nil }
+        return DisplayDetailItem(
+            key: localizeKey(parts[0].trimmingCharacters(in: .whitespaces)),
+            value: localizeValue(parts[1].trimmingCharacters(in: .whitespaces))
+        )
     }
     
     /// Parses general information about the graphics card (the section before "Displays:")
-    private static func parseGPUDetails(from fullText: String) -> [DisplayDetailItem] {
-        let lines = fullText.components(separatedBy: .newlines)
+    static func buildGPUDetails() -> [DisplayDetailItem] {
+        let fullText = HardwareCollector.shared.getCachedFileContent(InitGlobVar.scrFilePath) ?? ""
         var details: [DisplayDetailItem] = []
         
-        for line in lines {
-            let trimmed = line.trimmingCharacters(in: .whitespaces)
-            if trimmed.isEmpty { continue }
-            
-            if trimmed == "Displays:" {
-                break
-            }
-            
-            if trimmed == "Graphics/Displays:" {
-                continue
-            }
-            
-            let parts = trimmed.split(separator: ":", maxSplits: 1)
-            if parts.count == 2 {
-                let rawKey = String(parts[0]).trimmingCharacters(in: .whitespaces)
-                let rawVal = String(parts[1]).trimmingCharacters(in: .whitespaces)
-                
-                let key = localizeKey(rawKey)
-                let value = localizeValue(rawVal)
-                details.append(DisplayDetailItem(key: key, value: value))
+        for line in trimmedLines(fullText) {
+            if line == "Displays:" { break }
+            if line == "Graphics/Displays:" { continue }
+            if let item = detailItem(from: line) {
+                details.append(item)
             }
         }
         
@@ -167,22 +191,39 @@ enum DisplaysViewModel {
         case "UI Looks like": return NSLocalizedString("display.key.ui_looks_like", comment: "")
         case "Main Display": return NSLocalizedString("display.key.main_display", comment: "")
         case "Mirror": return NSLocalizedString("display.key.mirror", comment: "")
+        case "Mirror Status": return NSLocalizedString("display.key.mirror_status", comment: "")
         case "Online": return NSLocalizedString("display.key.online", comment: "")
         case "Rotation": return NSLocalizedString("display.key.rotation", comment: "")
         case "Automatically Adjust Brightness": return NSLocalizedString("display.key.auto_brightness", comment: "")
         case "Television": return NSLocalizedString("display.key.television", comment: "")
         case "Connection Type": return NSLocalizedString("display.key.connection_type", comment: "")
         case "Framebuffer Depth": return NSLocalizedString("display.key.framebuffer_depth", comment: "")
+        case "Display Serial Number": return NSLocalizedString("display.key.serial_number", comment: "")
+        case "Display Type": return NSLocalizedString("display.key.display_type", comment: "")
+        case "Adapter Type": return NSLocalizedString("display.key.adapter_type", comment: "")
+        case "Adapter Firmware Version": return NSLocalizedString("display.key.adapter_firmware", comment: "")
+        case "Ambient Brightness Enabled": return NSLocalizedString("display.key.ambient_brightness", comment: "")
+        case "True Tone": return NSLocalizedString("display.key.true_tone", comment: "")
+        case "HDR": return NSLocalizedString("display.key.hdr", comment: "")
+        case "Refresh Rate": return NSLocalizedString("display.key.refresh_rate", comment: "")
         // GPU keys
         case "Chipset Model": return NSLocalizedString("gpu.key.chipset_model", comment: "")
         case "Type": return NSLocalizedString("gpu.key.type", comment: "")
         case "Bus": return NSLocalizedString("gpu.key.bus", comment: "")
+        case "Slot": return NSLocalizedString("gpu.key.slot", comment: "")
+        case "PCIe Lane Width": return NSLocalizedString("gpu.key.pcie_lane_width", comment: "")
         case "Total Number of Cores": return NSLocalizedString("gpu.key.cores", comment: "")
         case "Vendor": return NSLocalizedString("gpu.key.vendor", comment: "")
         case "Metal Support": return NSLocalizedString("gpu.key.metal", comment: "")
         case "VRAM (Total)", "VRAM (Dynamic, Max)": return NSLocalizedString("gpu.key.vram", comment: "")
         case "Device ID": return NSLocalizedString("gpu.key.device_id", comment: "")
         case "Revision ID": return NSLocalizedString("gpu.key.revision_id", comment: "")
+        case "ROM Revision": return NSLocalizedString("gpu.key.rom_revision", comment: "")
+        case "VBIOS Version": return NSLocalizedString("gpu.key.vbios_version", comment: "")
+        case "EFI Driver Version": return NSLocalizedString("gpu.key.efi_driver", comment: "")
+        case "Automatic Graphics Switching": return NSLocalizedString("gpu.key.auto_switching", comment: "")
+        case "GPU Ejectable": return NSLocalizedString("gpu.key.ejectable", comment: "")
+        case "gMux Version": return NSLocalizedString("gpu.key.gmux_version", comment: "")
         default: return rawKey
         }
     }
@@ -194,6 +235,10 @@ enum DisplaysViewModel {
         case "Off": return NSLocalizedString("display.val.off", comment: "")
         case "On": return NSLocalizedString("display.val.on", comment: "")
         case "Supported": return NSLocalizedString("display.val.supported", comment: "")
+        case "Built-In": return NSLocalizedString("display.val.built_in", comment: "")
+        case "External": return NSLocalizedString("display.val.external", comment: "")
+        case "Hardware Mirror": return NSLocalizedString("display.val.hardware_mirror", comment: "")
+        case "Software Mirror": return NSLocalizedString("display.val.software_mirror", comment: "")
         default: return rawValue
         }
     }
@@ -215,12 +260,12 @@ enum DisplaysViewModel {
 
 // MARK: - Helpers
 
-private func displayImage(for name: String, rawName: String, index: Int, hasBuiltIn: Bool) -> NSImage {
+private func displayImage(for name: String, rawName: String, isBuiltIn: Bool) -> NSImage {
     let lowerName = name.lowercased()
     let lowerRawName = rawName.lowercased()
     let fallbackImage = NSImage(systemSymbolName: "display", accessibilityDescription: nil) ?? NSImage()
     
-    if index == 0 && hasBuiltIn {
+    if isBuiltIn {
         let imageName = lowerName.contains("imac") ? "iMac" : "MacBook"
         return NSImage(named: imageName) ?? fallbackImage
     }
@@ -239,12 +284,9 @@ private func displayImage(for name: String, rawName: String, index: Int, hasBuil
 
 struct DisplaysView: View {
     @State private var displays: [DisplayInfo] = DisplaysViewModel.buildDisplayList()
+    @State private var gpuInfo: [DisplayDetailItem] = []
     @State private var currentIndex: Int = 0
     @State private var isAnimated = false
-    
-    // For tracking two-finger swipes on the trackpad
-    @State private var scrollMonitor: Any?
-    @State private var lastSwipeTime: Date = .distantPast
     
     var body: some View {
         VStack(spacing: 0) {
@@ -254,19 +296,7 @@ struct DisplaysView: View {
                 emptyStateView
             } else {
                 carouselSection
-                    .contentShape(Rectangle())
-                    // Dragging with a mouse or with one finger while pressing down
-                    .gesture(
-                        DragGesture(minimumDistance: 30)
-                            .onEnded { value in
-                                guard displays.count > 1 else { return }
-                                if value.translation.width < -40 {
-                                    nextDisplay()
-                                } else if value.translation.width > 40 {
-                                    previousDisplay()
-                                }
-                            }
-                    )
+                    .pagingSwipe(dragMinimumDistance: 30, dragThreshold: 40, onPrevious: previousDisplay, onNext: nextDisplay)
             }
             
             Spacer()
@@ -277,11 +307,9 @@ struct DisplaysView: View {
         .onAppear {
             refreshDisplays()
             isAnimated = true
-            setupTrackpadSwipe()
         }
         .onDisappear {
             isAnimated = false
-            removeTrackpadSwipe()
         }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didChangeScreenParametersNotification)) { _ in
             refreshDisplays()
@@ -290,6 +318,7 @@ struct DisplaysView: View {
     
     private func refreshDisplays() {
         displays = DisplaysViewModel.buildDisplayList()
+        gpuInfo = DisplaysViewModel.buildGPUDetails()
         if currentIndex >= displays.count {
             currentIndex = max(0, displays.count - 1)
         }
@@ -299,20 +328,13 @@ struct DisplaysView: View {
         VStack(spacing: 16) {
             HStack(spacing: 24) {
                 if displays.count > 1 {
-                    Button(action: previousDisplay) {
-                        Image(systemName: "chevron.left")
-                            .font(.system(size: 20, weight: .semibold))
-                            .foregroundColor(currentIndex > 0 ? .primary : .secondary.opacity(0.3))
-                            .frame(width: 32, height: 32)
-                            .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .disabled(currentIndex == 0)
+                    chevronButton("chevron.left", enabled: currentIndex > 0, action: previousDisplay)
                 }
                 
                 if displays.indices.contains(currentIndex) {
                     DisplayCardView(
                         display: displays[currentIndex],
+                        gpuInfo: gpuInfo,
                         isAnimated: isAnimated
                     )
                     .id(displays[currentIndex].id)
@@ -320,15 +342,7 @@ struct DisplaysView: View {
                 }
                 
                 if displays.count > 1 {
-                    Button(action: nextDisplay) {
-                        Image(systemName: "chevron.right")
-                            .font(.system(size: 20, weight: .semibold))
-                            .foregroundColor(currentIndex < displays.count - 1 ? .primary : .secondary.opacity(0.3))
-                            .frame(width: 32, height: 32)
-                            .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .disabled(currentIndex >= displays.count - 1)
+                    chevronButton("chevron.right", enabled: currentIndex < displays.count - 1, action: nextDisplay)
                 }
             }
             
@@ -349,6 +363,18 @@ struct DisplaysView: View {
         }
     }
     
+    private func chevronButton(_ systemName: String, enabled: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: systemName)
+                .font(.system(size: 20, weight: .semibold))
+                .foregroundColor(enabled ? .primary : .secondary.opacity(0.3))
+                .frame(width: 32, height: 32)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(!enabled)
+    }
+    
     private func previousDisplay() {
         guard currentIndex > 0 else { return }
         withAnimation(.easeInOut(duration: 0.2)) {
@@ -360,33 +386,6 @@ struct DisplaysView: View {
         guard currentIndex < displays.count - 1 else { return }
         withAnimation(.easeInOut(duration: 0.2)) {
             currentIndex += 1
-        }
-    }
-    
-    private func setupTrackpadSwipe() {
-        guard scrollMonitor == nil else { return }
-        scrollMonitor = NSEvent.addLocalMonitorForEvents(matching: .scrollWheel) { event in
-            guard displays.count > 1 else { return event }
-            
-            if abs(event.scrollingDeltaX) > abs(event.scrollingDeltaY) && abs(event.scrollingDeltaX) > 15 {
-                let now = Date()
-                if now.timeIntervalSince(lastSwipeTime) > 0.35 {
-                    lastSwipeTime = now
-                    if event.scrollingDeltaX < 0 {
-                        nextDisplay()
-                    } else {
-                        previousDisplay()
-                    }
-                }
-            }
-            return event
-        }
-    }
-    
-    private func removeTrackpadSwipe() {
-        if let monitor = scrollMonitor {
-            NSEvent.removeMonitor(monitor)
-            scrollMonitor = nil
         }
     }
     
@@ -418,6 +417,7 @@ struct DisplaysView: View {
 
 private struct DisplayCardView: View {
     let display: DisplayInfo
+    let gpuInfo: [DisplayDetailItem]
     let isAnimated: Bool
     @State private var showPopover = false
     @State private var isHovering = false
@@ -473,7 +473,7 @@ private struct DisplayCardView: View {
             showPopover.toggle()
         }
         .popover(isPresented: $showPopover, arrowEdge: .bottom) {
-            DisplayDetailsPopover(display: display)
+            DisplayDetailsPopover(display: display, gpuInfo: gpuInfo)
         }
     }
 }
@@ -482,6 +482,7 @@ private struct DisplayCardView: View {
 
 private struct DisplayDetailsPopover: View {
     let display: DisplayInfo
+    let gpuInfo: [DisplayDetailItem]
     
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -508,7 +509,7 @@ private struct DisplayDetailsPopover: View {
             }
             
             // Graphics card information
-            if !display.gpuInfo.isEmpty {
+            if !gpuInfo.isEmpty {
                 Divider()
                     .padding(.top, 2)
                 
@@ -521,7 +522,7 @@ private struct DisplayDetailsPopover: View {
                         .font(.system(size: 13, weight: .bold))
                 }
                 
-                detailsGrid(items: display.gpuInfo)
+                detailsGrid(items: gpuInfo)
             }
         }
         .padding(16)
@@ -548,5 +549,3 @@ private struct DisplayDetailsPopover: View {
         }
     }
 }
-
-

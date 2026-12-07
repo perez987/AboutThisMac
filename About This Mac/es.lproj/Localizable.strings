@@ -97,6 +97,33 @@ Anchor Apple & Opus";
 "gpu.key.device_id" = "ID del dispositivo";
 "gpu.key.revision_id" = "ID de revisión";
 
+/* Additional Display & Adapter keys */
+"display.key.serial_number" = "Número de serie de la pantalla";
+"display.key.mirror_status" = "Estado de duplicación";
+"display.key.display_type" = "Tipo de pantalla";
+"display.key.adapter_type" = "Tipo de adaptador";
+"display.key.adapter_firmware" = "Versión de firmware del adaptador";
+"display.key.ambient_brightness" = "Brillo ambiental activado";
+"display.key.true_tone" = "True Tone";
+"display.key.hdr" = "HDR";
+"display.key.refresh_rate" = "Frecuencia de actualización";
+
+/* Additional GPU & eGPU keys */
+"gpu.key.slot" = "Ranura";
+"gpu.key.pcie_lane_width" = "Ancho de carril PCIe";
+"gpu.key.rom_revision" = "Revisión de ROM";
+"gpu.key.vbios_version" = "Versión de VBIOS";
+"gpu.key.efi_driver" = "Versión del driver EFI";
+"gpu.key.auto_switching" = "Cambio automático de gráficos";
+"gpu.key.ejectable" = "GPU expulsable";
+"gpu.key.gmux_version" = "Versión de gMux";
+
+/* Additional Values */
+"display.val.built_in" = "Integrada";
+"display.val.external" = "Externa";
+"display.val.hardware_mirror" = "Duplicación por hardware";
+"display.val.software_mirror" = "Duplicación por software";
+
 /* Pestaña Audio */
 "audio.output" = "Salida";
 "audio.input" = "Entrada";

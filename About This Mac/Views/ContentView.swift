@@ -59,117 +59,116 @@ struct ContentView: View {
     }
     
     // MARK: - Fake Sidebar Layout
+    
+    struct FakeSidebarLayout: View {
+        @EnvironmentObject private var appState: AppState
+        @ObservedObject private var driveManager = HCDriveManager.shared
+        @State private var displayCount = DisplaysViewModel.onlineDisplayIDs().count
+        @FocusState private var isMenuFocused: Bool
         
-        struct FakeSidebarLayout: View {
-            @EnvironmentObject private var appState: AppState
-            @State private var screenRefreshID = UUID()
-            @State private var volumeRefreshID = UUID()
-            @FocusState private var isMenuFocused: Bool
-            
-            var body: some View {
-                HStack(spacing: 0) {
-                    // ── Sidebar ─────
-                    if appState.isSidebarVisible {
-                        VStack(alignment: .leading, spacing: 2) {
-                            ForEach(AppSection.allCases) { section in
-                                SidebarRow(
-                                    section: section,
-                                    isSelected: appState.selectedSection == section
-                                )
-                                .id(
-                                    section == .displays ? "\(section.id)-\(screenRefreshID)" :
-                                    (section == .storage ? "\(section.id)-\(volumeRefreshID)" : "\(section.id)")
-                                )
-                                .onTapGesture {
-                                    withAnimation(.easeInOut(duration: 0.45)) {
-                                        appState.selectedSection = section
-                                    }
-                                    isMenuFocused = true
-                                }
-                            }
-                            Spacer()
-                        }
-                        .padding(.top, 8)
-                        .padding(.horizontal, 8)
-                        .frame(width: 194)
-                        .frame(maxHeight: .infinity)
-                        .focusable()
-                        .focused($isMenuFocused)
-                        .focusEffectDisabled()
-                        .onMoveCommand { direction in
-                            moveSelection(direction: direction)
-                        }
-                        .transition(.move(edge: .leading).combined(with: .opacity))
-                    }
-                    
-                    // ── Content area on the right ─────
-                    detailView
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .id(appState.selectedSection)
-                        .transition(
-                            .asymmetric(
-                                insertion: .move(edge: .top).combined(with: .opacity),
-                                removal: .opacity
+        var body: some View {
+            HStack(spacing: 0) {
+                // ── Sidebar ─────
+                if appState.isSidebarVisible {
+                    VStack(alignment: .leading, spacing: 2) {
+                        ForEach(AppSection.allCases) { section in
+                            SidebarRow(
+                                section: section,
+                                title: title(for: section),
+                                isSelected: appState.selectedSection == section
                             )
-                        )
-                }
-                .background(.ultraThinMaterial)
-                .onAppear {
-                    isMenuFocused = true
-                }
-                .onChange(of: appState.isSidebarVisible) { oldValue, newValue in
-                    if newValue {
-                        DispatchQueue.main.async {
-                            isMenuFocused = true
-                        }
-                    }
-                }
-                .onReceive(NotificationCenter.default.publisher(for: NSApplication.didChangeScreenParametersNotification)) { _ in
-                    screenRefreshID = UUID()
-                }
-                .onReceive(NSWorkspace.shared.notificationCenter.publisher(for: NSWorkspace.didMountNotification)) { _ in
-                    volumeRefreshID = UUID()
-                }
-                .onReceive(NSWorkspace.shared.notificationCenter.publisher(for: NSWorkspace.didUnmountNotification)) { _ in
-                    volumeRefreshID = UUID()
-                }
-                .toolbar {
-                    ToolbarItem(placement: .navigation) {
-                        Button {
-                            withAnimation(.easeInOut(duration: 0.45)) {
-                                appState.isSidebarVisible.toggle()
+                            .onTapGesture {
+                                withAnimation(.easeInOut(duration: 0.45)) {
+                                    appState.selectedSection = section
+                                }
+                                isMenuFocused = true
                             }
-                        } label: {
-                            Image(systemName: "sidebar.leading")
-                                .font(.system(size: 10, weight: .bold))
-                                .foregroundColor(.secondary)
                         }
-                        .help(NSLocalizedString("toolbar.toggle_sidebar", comment: "Toggle Sidebar"))
+                        Spacer()
+                    }
+                    .padding(.top, 8)
+                    .padding(.horizontal, 8)
+                    .frame(width: 194)
+                    .frame(maxHeight: .infinity)
+                    .focusable()
+                    .focused($isMenuFocused)
+                    .focusEffectDisabled()
+                    .onMoveCommand { direction in
+                        moveSelection(direction: direction)
+                    }
+                    .transition(.move(edge: .leading).combined(with: .opacity))
+                }
+                
+                // ── Content area on the right ─────
+                detailView
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .id(appState.selectedSection)
+                    .transition(
+                        .asymmetric(
+                            insertion: .move(edge: .top).combined(with: .opacity),
+                            removal: .opacity
+                        )
+                    )
+            }
+            .background(.ultraThinMaterial)
+            .onAppear {
+                isMenuFocused = true
+            }
+            .onChange(of: appState.isSidebarVisible) { oldValue, newValue in
+                if newValue {
+                    DispatchQueue.main.async {
+                        isMenuFocused = true
                     }
                 }
             }
-            
-            @ViewBuilder
-            private var detailView: some View {
-                switch appState.selectedSection {
-                case .overview, .none:
-                    OverviewView()
-                case .displays:
-                    DisplaysView()
-                case .storage:
-                    StorageView()
-                case .audio:
-                    AudioView()
-                case .network:
-                    NetworkView()
-                case .bluetooth:
-                    BluetoothView()
-                case .thermal:
-                    ThermalView()
-                case .support:
-                    SupportView()
+            .onReceive(NotificationCenter.default.publisher(for: NSApplication.didChangeScreenParametersNotification)) { _ in
+                displayCount = DisplaysViewModel.onlineDisplayIDs().count
+            }
+            .toolbar {
+                ToolbarItem(placement: .navigation) {
+                    Button {
+                        withAnimation(.easeInOut(duration: 0.45)) {
+                            appState.isSidebarVisible.toggle()
+                        }
+                    } label: {
+                        Image(systemName: "sidebar.leading")
+                            .font(.system(size: 10, weight: .bold))
+                            .foregroundColor(.secondary)
+                    }
+                    .help(NSLocalizedString("toolbar.toggle_sidebar", comment: "Toggle Sidebar"))
                 }
             }
+        }
+        
+        private func title(for section: AppSection) -> String {
+            switch section {
+            case .displays: return section.title(itemCount: displayCount)
+            case .storage: return section.title(itemCount: driveManager.drives.count)
+            default: return section.title()
+            }
+        }
+        
+        @ViewBuilder
+        private var detailView: some View {
+            switch appState.selectedSection {
+            case .overview, .none:
+                OverviewView()
+            case .displays:
+                DisplaysView()
+            case .storage:
+                StorageView()
+            case .audio:
+                AudioView()
+            case .network:
+                NetworkView()
+            case .bluetooth:
+                BluetoothView()
+            case .thermal:
+                ThermalView()
+            case .support:
+                SupportView()
+            }
+        }
         
         // MARK: - Arrow-key movement logic (MoveCommand)
         
@@ -203,6 +202,7 @@ struct ContentView: View {
        
        private struct SidebarRow: View {
            let section: AppSection
+           let title: String
            let isSelected: Bool
            
            @State private var isHovered = false
@@ -216,7 +216,7 @@ struct ContentView: View {
                        .animation(.easeInOut(duration: 0.3), value: isSelected)
                    
                    Label {
-                       Text(section.title)
+                       Text(title)
                    } icon: {
                        if section == .bluetooth, let btImage = NSImage(named: NSImage.bluetoothTemplateName) {
                            Image(nsImage: btImage)
