@@ -12,8 +12,6 @@ The user *iTGower* has worked on an alternative version of [About This Hack](htt
 
 Although it is based on my project—which is quite evident—it has managed to distinguish itself enough that I consider it a very good version of my app; in fact, we have even collaborated on some of the contributions. It is aesthetically very well-executed and includes new features—some of which I have ported over to About This Hack, as I found them to be significant improvements.
 
-<!—- *iTGower* is unable to work on the project for the time being, so I am taking the initiative to help introduce his project to more users. —->
-
 ## Screenshots
 
 | System Overview | Displays |
