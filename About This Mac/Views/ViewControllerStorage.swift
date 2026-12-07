@@ -15,6 +15,8 @@ struct StorageView: View {
     @StateObject private var driveManager = HCDriveManager.shared
     @State private var isAnimated = false
     @State private var currentDriveIndex: Int = 0
+    // Popover details already read, by mount point; cleared each time the tab appears
+    @State private var detailsCache: [String: [StorageDetailItem]] = [:]
     
     var body: some View {
         VStack(spacing: 0) {
@@ -31,11 +33,15 @@ struct StorageView: View {
                     ZStack {
                         ForEach(Array(driveManager.drives.enumerated()), id: \.element.id) { index, drive in
                             if index == currentDriveIndex {
-                                driveCard(drive: drive)
-                                    .transition(.asymmetric(
-                                        insertion: .move(edge: .trailing).combined(with: .opacity),
-                                        removal: .move(edge: .leading).combined(with: .opacity)
-                                    ))
+                                StorageDriveCardView(
+                                    drive: drive,
+                                    isAnimated: isAnimated,
+                                    cachedDetails: $detailsCache[drive.mountPoint]
+                                )
+                                .transition(.asymmetric(
+                                    insertion: .move(edge: .trailing).combined(with: .opacity),
+                                    removal: .move(edge: .leading).combined(with: .opacity)
+                                ))
                             }
                         }
                     }
@@ -68,6 +74,7 @@ struct StorageView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .onAppear {
+            detailsCache.removeAll()
             driveManager.reloadDrives()
             withAnimation(.easeOut(duration: 0.2)) {
                 isAnimated = true
@@ -108,9 +115,18 @@ struct StorageView: View {
         }
     }
     
-    // Storage drive card component
-    @ViewBuilder
-    private func driveCard(drive: DriveItem) -> some View {
+}
+
+// MARK: - Storage Drive Card + Popover
+
+private struct StorageDriveCardView: View {
+    let drive: DriveItem
+    let isAnimated: Bool
+    @Binding var cachedDetails: [StorageDetailItem]?
+    @State private var showPopover = false
+    @State private var isHovering = false
+
+    var body: some View {
         let percentValue = Double(drive.percentage) / 100.0
         
         let tintColor: Color = {
@@ -196,17 +212,105 @@ struct StorageView: View {
         )
         .background(
             RoundedRectangle(cornerRadius: 15)
-                .fill(Color.black.opacity(0.08))
+                .fill(Color.black.opacity(isHovering ? 0.14 : 0.08))
         )
         .overlay(
             RoundedRectangle(cornerRadius: 15)
-                .stroke(Color.white.opacity(0.05), lineWidth: 1)
+                .stroke(Color.white.opacity(isHovering ? 0.15 : 0.05), lineWidth: 1)
         )
         .shadow(color: Color.black.opacity(0.1), radius: 15, x: 0, y: 2)
+        .scaleEffect(isHovering ? 1.01 : 1.0)
+        .animation(.easeOut(duration: 0.15), value: isHovering)
         .opacity(isAnimated ? 1 : 0)
         .scaleEffect(isAnimated ? 1 : 0.95)
+        .onHover { hovering in
+            isHovering = hovering
+        }
+        // Managed by SwiftUI: AppKit subviews (the linear ProgressView) reset a pushed NSCursor
+        .pointerStyle(.link)
+        .onTapGesture {
+            showPopover.toggle()
+        }
+        .popover(isPresented: $showPopover, arrowEdge: .bottom) {
+            DriveDetailsPopover(drive: drive, cachedDetails: $cachedDetails)
+        }
     }
 }
+
+// MARK: - Popover Content
+
+private struct DriveDetailsPopover: View {
+    let drive: DriveItem
+    @Binding var cachedDetails: [StorageDetailItem]?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 8) {
+                Image(systemName: drive.symbolName)
+                    .font(.system(size: 15, weight: .semibold))
+                    .frame(width: 20, height: 20)
+
+                Text(drive.name)
+                    .font(.system(size: 13, weight: .bold))
+            }
+
+            Divider()
+
+            detailsGrid(items: baseItems + (cachedDetails ?? []))
+
+            if cachedDetails == nil {
+                HStack(spacing: 8) {
+                    ProgressView()
+                        .controlSize(.small)
+                    Text(NSLocalizedString("loading.data.message", comment: ""))
+                        .font(.system(size: 12))
+                        .foregroundColor(.secondary)
+                }
+            }
+        }
+        .padding(16)
+        .frame(minWidth: 340, maxWidth: 420)
+        .task {
+            guard cachedDetails == nil else { return }
+            let mountPoint = drive.mountPoint
+            let details = await Task.detached(priority: .userInitiated) {
+                StorageHardwareInspector.inspect(mountPoint: mountPoint)
+            }.value
+            cachedDetails = details
+        }
+    }
+
+    // Data already known from the drive list, shown while the hardware details load
+    private var baseItems: [StorageDetailItem] {
+        [
+            StorageDetailItem(key: NSLocalizedString("storage.key.mount_point", value: "Mount Point", comment: ""), value: drive.mountPoint),
+            StorageDetailItem(key: NSLocalizedString("storage.key.filesystem", value: "File System", comment: ""), value: drive.fileSystem),
+            StorageDetailItem(key: NSLocalizedString("storage.key.protocol", value: "Protocol", comment: ""), value: drive.connectionProtocol)
+        ]
+    }
+
+    @ViewBuilder
+    private func detailsGrid(items: [StorageDetailItem]) -> some View {
+        Grid(alignment: .leading, horizontalSpacing: 14, verticalSpacing: 6) {
+            ForEach(items) { item in
+                GridRow {
+                    Text(item.key + ":")
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundColor(.secondary)
+                        .gridColumnAlignment(.trailing)
+
+                    Text(item.value)
+                        .font(.system(size: 12))
+                        .foregroundColor(.primary)
+                        .textSelection(.enabled)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .gridColumnAlignment(.leading)
+                }
+            }
+        }
+    }
+}
+
 
 // MARK: CLASSIC APPKIT HOSTING CONTROLLER
 

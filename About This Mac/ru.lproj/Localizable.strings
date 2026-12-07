@@ -36,6 +36,21 @@
 "storage.protocol.sd_card" = "SD-карта";
 "storage.protocol.disk_image" = "Образ диска";
 
+/* Storage Popover */
+"storage.key.mount_point" = "Точка монтирования";
+"storage.key.filesystem" = "Файловая система";
+"storage.key.protocol" = "Протокол";
+"storage.key.bsd_name" = "Имя BSD";
+"storage.key.device_model" = "Модель";
+"storage.key.firmware" = "Прошивка";
+"storage.key.serial_number" = "Серийный номер";
+"storage.key.medium_type" = "Тип носителя";
+"storage.key.location" = "Расположение";
+"storage.key.bus_speed" = "Скорость шины";
+"storage.key.trim" = "Поддержка TRIM";
+"storage.key.block_size" = "Размер блока";
+"storage.val.bytes" = "байт";
+
 /* Loading Indicator */
 "loading.data.message" = "Загрузка данных…";
 

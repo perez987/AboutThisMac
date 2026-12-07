@@ -48,6 +48,7 @@
 		DC68704C2A6341E700CAD908 /* HCCPU.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC68704B2A6341E700CAD908 /* HCCPU.swift */; };
 		DC68704E2A63453900CAD908 /* HCRAM.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC68704D2A63453900CAD908 /* HCRAM.swift */; };
 		DC6870502A640A9F00CAD908 /* HCStartupDisk.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC68704F2A640A9F00CAD908 /* HCStartupDisk.swift */; };
+		B5C0DE0B2F10000100ABCDEF /* HCStorageInspector.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5C0DE0A2F10000100ABCDEF /* HCStorageInspector.swift */; };
 		DC6870562A6473AE00CAD908 /* HCGPU.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6870552A6473AE00CAD908 /* HCGPU.swift */; };
 		DC6870582A6473E400CAD908 /* HCSerialNumber.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6870572A6473E400CAD908 /* HCSerialNumber.swift */; };
 		DC68705A2A6473F000CAD908 /* HCBootloader.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6870592A6473F000CAD908 /* HCBootloader.swift */; };
@@ -159,6 +160,7 @@
 		DC68704B2A6341E700CAD908 /* HCCPU.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HCCPU.swift; sourceTree = "<group>"; };
 		DC68704D2A63453900CAD908 /* HCRAM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HCRAM.swift; sourceTree = "<group>"; };
 		DC68704F2A640A9F00CAD908 /* HCStartupDisk.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HCStartupDisk.swift; sourceTree = "<group>"; };
+		B5C0DE0A2F10000100ABCDEF /* HCStorageInspector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HCStorageInspector.swift; sourceTree = "<group>"; };
 		DC6870552A6473AE00CAD908 /* HCGPU.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HCGPU.swift; sourceTree = "<group>"; };
 		DC6870572A6473E400CAD908 /* HCSerialNumber.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HCSerialNumber.swift; sourceTree = "<group>"; };
 		DC6870592A6473F000CAD908 /* HCBootloader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HCBootloader.swift; sourceTree = "<group>"; };
@@ -299,6 +301,7 @@
 				DC68704D2A63453900CAD908 /* HCRAM.swift */,
 				DC6870572A6473E400CAD908 /* HCSerialNumber.swift */,
 				DC68704F2A640A9F00CAD908 /* HCStartupDisk.swift */,
+				B5C0DE0A2F10000100ABCDEF /* HCStorageInspector.swift */,
 				A3EBEFC03089297900C7D68D /* HCThermalManager.swift */,
 				A390889C3089304300D410C3 /* HCThermalReader.m */,
 				A3EBEFBB308924CC00C7D68D /* HCThermalViewModel.swift */,
@@ -449,6 +452,7 @@
 				115D921426D6F65500F5DF35 /* ViewController.swift in Sources */,
 				DC6870582A6473E400CAD908 /* HCSerialNumber.swift in Sources */,
 				DC6870502A640A9F00CAD908 /* HCStartupDisk.swift in Sources */,
+				B5C0DE0B2F10000100ABCDEF /* HCStorageInspector.swift in Sources */,
 				DC68704E2A63453900CAD908 /* HCRAM.swift in Sources */,
 				72E686C32862453700B8316D /* Reachability.swift in Sources */,
 				C1EDE5632AC9E72900878889 /* CreateDataFiles.swift in Sources */,

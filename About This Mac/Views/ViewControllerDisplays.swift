@@ -463,12 +463,9 @@ private struct DisplayCardView: View {
         .animation(.easeOut(duration: 0.2), value: isAnimated)
         .onHover { hovering in
             isHovering = hovering
-            if hovering {
-                NSCursor.pointingHand.push()
-            } else {
-                NSCursor.pop()
-            }
         }
+        // Managed by SwiftUI: AppKit subviews (the linear ProgressView) reset a pushed NSCursor
+        .pointerStyle(.link)
         .onTapGesture {
             showPopover.toggle()
         }

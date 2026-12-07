@@ -35,6 +35,21 @@
 "storage.protocol.sd_card" = "Scheda SD";
 "storage.protocol.disk_image" = "Immagine disco";
 
+/* Storage Popover */
+"storage.key.mount_point" = "Punto di montaggio";
+"storage.key.filesystem" = "File system";
+"storage.key.protocol" = "Protocollo";
+"storage.key.bsd_name" = "Nome BSD";
+"storage.key.device_model" = "Modello";
+"storage.key.firmware" = "Firmware";
+"storage.key.serial_number" = "Numero di serie";
+"storage.key.medium_type" = "Tipo di supporto";
+"storage.key.location" = "Posizione";
+"storage.key.bus_speed" = "Velocità del bus";
+"storage.key.trim" = "Supporto TRIM";
+"storage.key.block_size" = "Dimensione blocco";
+"storage.val.bytes" = "byte";
+
 /* Loading Indicator */
 "loading.data.message" = "Caricamento dati…";
 
