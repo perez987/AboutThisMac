@@ -10,7 +10,7 @@ A native macOS utility styled after the classic "About This Mac" window, expande
 
 The user *iTGower* has worked on an alternative version of [About This Hack](https://github.com/perez987/About-This-Hack), called AboutThisMac.
 
-Although it is based on my project—which is quite evident—it has managed to distinguish itself enough that I consider it a very good version of my app; in fact, we have even collaborated on some of the contributions. It is aesthetically very well-executed and includes new features—some of which I have ported over to About This Hack, as I found them to be significant improvements.
+Although it is based on my project, it has managed to distinguish itself enough that I consider it a very good version of my app; in fact, we have even collaborated on some of the contributions. It is aesthetically very well-executed and includes new features—some of which I have ported over to About This Hack, as I found them to be significant improvements.
 
 The main difference compared to the original repo is that, in mine, the app is notarized by Apple—unlike the original, which is not, leading to warnings from Gatekeeper.
 
