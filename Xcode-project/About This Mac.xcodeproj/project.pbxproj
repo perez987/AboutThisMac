@@ -7,8 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		D9A1F94B301CFEDB00CAC1F6 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = D9A1F94A301CFEDB00CAC1F6 /* Sparkle */; };
-		D9BA05882FA7B63900D73D31 /* UpdateController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9BA05872FA7B62F00D73D31 /* UpdateController.swift */; };
 		114545F62710E3AE0017655D /* Shell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 114545F52710E3AE0017655D /* Shell.swift */; };
 		115D921226D6F65500F5DF35 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 115D921126D6F65500F5DF35 /* AppDelegate.swift */; };
 		115D921426D6F65500F5DF35 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 115D921326D6F65500F5DF35 /* ViewController.swift */; };
@@ -45,6 +43,8 @@
 		C1EDE5632AC9E72900878889 /* CreateDataFiles.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1EDE5622AC9E72900878889 /* CreateDataFiles.swift */; };
 		C1LOADIND000000000000001 /* LoadingIndicatorController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1LOADIND000000000000002 /* LoadingIndicatorController.swift */; };
 		D903343B2F7F00AE000528E8 /* HCAudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = D903343A2F7F00AE000528E8 /* HCAudio.swift */; };
+		D9A1F94B301CFEDB00CAC1F6 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = D9A1F94A301CFEDB00CAC1F6 /* Sparkle */; };
+		D9BA05882FA7B63900D73D31 /* UpdateController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9BA05872FA7B62F00D73D31 /* UpdateController.swift */; };
 		DC6870462A63334400CAD908 /* HCVersion.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6870452A63334400CAD908 /* HCVersion.swift */; };
 		DC6870482A63336E00CAD908 /* HardwareCollector.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6870472A63336E00CAD908 /* HardwareCollector.swift */; };
 		DC68704A2A633DDD00CAD908 /* HCMacModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6870492A633DDD00CAD908 /* HCMacModel.swift */; };
@@ -114,7 +114,6 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		D9BA05872FA7B62F00D73D31 /* UpdateController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateController.swift; sourceTree = "<group>"; };
 		114545F52710E3AE0017655D /* Shell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Shell.swift; sourceTree = "<group>"; };
 		115D920E26D6F65500F5DF35 /* About This Mac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "About This Mac.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		115D921126D6F65500F5DF35 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -158,6 +157,7 @@
 		C1EDE5622AC9E72900878889 /* CreateDataFiles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateDataFiles.swift; sourceTree = "<group>"; };
 		C1LOADIND000000000000002 /* LoadingIndicatorController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingIndicatorController.swift; sourceTree = "<group>"; };
 		D903343A2F7F00AE000528E8 /* HCAudio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HCAudio.swift; sourceTree = "<group>"; };
+		D9BA05872FA7B62F00D73D31 /* UpdateController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateController.swift; sourceTree = "<group>"; };
 		DC6870452A63334400CAD908 /* HCVersion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HCVersion.swift; sourceTree = "<group>"; };
 		DC6870472A63336E00CAD908 /* HardwareCollector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HardwareCollector.swift; sourceTree = "<group>"; };
 		DC6870492A633DDD00CAD908 /* HCMacModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HCMacModel.swift; sourceTree = "<group>"; };
@@ -614,7 +614,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 006;
+				CURRENT_PROJECT_VERSION = 007;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = ER43ZD2S4U;
 				ENABLE_APP_SANDBOX = NO;
@@ -637,7 +637,7 @@
 					"$(SDKROOT)/usr/lib/swift",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 15.6;
-				MARKETING_VERSION = 2.0.4;
+				MARKETING_VERSION = 2.0.5;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.opusit.About-This-Mac";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -664,7 +664,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 006;
+				CURRENT_PROJECT_VERSION = 007;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = ER43ZD2S4U;
 				ENABLE_APP_SANDBOX = NO;
@@ -687,7 +687,7 @@
 					"$(SDKROOT)/usr/lib/swift",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 15.6;
-				MARKETING_VERSION = 2.0.4;
+				MARKETING_VERSION = 2.0.5;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.opusit.About-This-Mac";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";

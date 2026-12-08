@@ -3,16 +3,16 @@
     <channel>
     <title>About This Mac</title>
        <item>
-            <title>Version 2.0.4</title>
+            <title>Version 2.0.5</title>
             <description></description>
-            <sparkle:version>006</sparkle:version>
-            <sparkle:shortVersionString>2.0.4</sparkle:shortVersionString>
+            <sparkle:version>005</sparkle:version>
+            <sparkle:shortVersionString>2.0.5</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.6</sparkle:minimumSystemVersion>
             <pubDate>Tue, 08 Dec 2026 11:57:55 +0000</pubDate>
             <enclosure
-                url="https://github.com/perez987/AboutThisMac/releases/download/2.0.4/About.This.Mac-2.0.4-universal.dmg"
+                url="https://github.com/perez987/AboutThisMac/releases/download/2.0.5/About.This.Mac-2.0.5-universal.dmg"
                 length="5573429"
-                sparkle:edSignature="u8042G4QVUOsx5hLCL9Dkz5oya88RKOjIZZRT8jfB92Bqb25P+oL4579TWFyVTLtKiJrqyhD3EkutACXacqWBw=="
+                sparkle:edSignature="cAObRqnTUr+gl+DgcAThLEfuT0hLPo90Z1IpklxzVLrVUTvei/Kj1am4DhvVJwaw8+Pj0yIoF4DDI6/x9VDACg=="
                 type="application/octet-stream"
             />
         </item>
