@@ -34,6 +34,8 @@
 "storage.protocol.apple_fabric" = "Apple Fabric";
 "storage.protocol.sd_card" = "Tarjeta SD";
 "storage.protocol.disk_image" = "Imagen de disco";
+"storage.eject" = "Expulsar";
+"storage.eject_error_title" = "No se ha podido expulsar «%@»";
 
 /* Storage Popover */
 "storage.key.mount_point" = "Punto de montaje";

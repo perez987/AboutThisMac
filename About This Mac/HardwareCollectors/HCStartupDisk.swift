@@ -22,6 +22,7 @@ struct DriveItem: Identifiable, Hashable, Sendable {
     let isExternal: Bool
     let isStartup: Bool
     let isDiskImage: Bool
+    let isEjectable: Bool // Can be unmounted/ejected from the Storage card (never the startup disk)
     let osVersion: String? // Stores the macOS version, if installed
     let connectionProtocol: String // Stores physical protocol (Apple Fabric, NVMe, USB, Disk Image, etc.)
     
@@ -47,6 +48,7 @@ struct DriveItem: Identifiable, Hashable, Sendable {
         isExternal: Bool,
         isStartup: Bool,
         isDiskImage: Bool = false,
+        isEjectable: Bool = false,
         osVersion: String? = nil,
         connectionProtocol: String = "Internal"
     ) {
@@ -60,6 +62,7 @@ struct DriveItem: Identifiable, Hashable, Sendable {
         self.isExternal = isExternal
         self.isStartup = isStartup
         self.isDiskImage = isDiskImage
+        self.isEjectable = isEjectable
         self.osVersion = osVersion
         self.connectionProtocol = connectionProtocol
     }
@@ -113,7 +116,9 @@ final class HCDriveManager: ObservableObject, @unchecked Sendable {
                 .volumeTotalCapacityKey,
                 .volumeAvailableCapacityKey,
                 .volumeLocalizedFormatDescriptionKey,
-                .volumeIsInternalKey
+                .volumeIsInternalKey,
+                .volumeIsEjectableKey,
+                .volumeIsRemovableKey
             ]
             
             guard let volumes = FileManager.default.mountedVolumeURLs(includingResourceValuesForKeys: keys, options: [.skipHiddenVolumes]) else { return }
@@ -153,6 +158,12 @@ final class HCDriveManager: ObservableObject, @unchecked Sendable {
                 let isStartup = (path == "/") || (rawName == actualStartupName)
                 let osVersion = Self.detectOSVersion(at: path)
                 let (protocolName, isDiskImage) = Self.detectConnectionProtocol(at: path, isExternal: isExternal)
+                // Volume flags rather than the (localized) protocol name decide whether it can be ejected
+                let isEjectable = !isStartup && (
+                    isExternal || isDiskImage ||
+                    resourceValues.volumeIsEjectable == true ||
+                    resourceValues.volumeIsRemovable == true
+                )
                 
                 let drive = DriveItem(
                     name: rawName,
@@ -164,6 +175,7 @@ final class HCDriveManager: ObservableObject, @unchecked Sendable {
                     isExternal: isExternal,
                     isStartup: isStartup,
                     isDiskImage: isDiskImage,
+                    isEjectable: isEjectable,
                     osVersion: osVersion,
                     connectionProtocol: protocolName
                 )
@@ -189,8 +201,52 @@ final class HCDriveManager: ObservableObject, @unchecked Sendable {
         }
     }
     
+    /// Ejects the whole device behind the volume, like Finder: every volume on it is unmounted
+    /// and a disk image is detached. `NSWorkspace.unmountAndEjectDevice` alone only unmounts an
+    /// APFS volume and leaves its image attached, so `diskutil eject` is used on the whole disk
+    /// (for APFS, the synthesized container; diskutil also ejects its physical store).
+    nonisolated func eject(_ drive: DriveItem) async throws {
+        let mountPoint = drive.mountPoint
+        // Blocking calls: keep them off the main thread
+        try await Task.detached(priority: .userInitiated) {
+            if let wholeDisk = Self.wholeDiskBSDName(forVolume: mountPoint) {
+                try Self.runDiskutilEject(wholeDisk)
+            } else {
+                try NSWorkspace.shared.unmountAndEjectDevice(at: URL(fileURLWithPath: mountPoint))
+            }
+        }.value
+        await reloadDrives()
+    }
+
+    nonisolated private static func wholeDiskBSDName(forVolume mountPoint: String) -> String? {
+        guard let session = DASessionCreate(kCFAllocatorDefault),
+              let disk = DADiskCreateFromVolumePath(kCFAllocatorDefault, session, URL(fileURLWithPath: mountPoint) as CFURL),
+              let whole = DADiskCopyWholeDisk(disk),
+              let name = DADiskGetBSDName(whole)
+        else { return nil }
+        return String(cString: name)
+    }
+
+    nonisolated private static func runDiskutilEject(_ bsdName: String) throws {
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/usr/sbin/diskutil")
+        process.arguments = ["eject", bsdName]
+        let errorPipe = Pipe()
+        process.standardOutput = FileHandle.nullDevice
+        process.standardError = errorPipe
+        try process.run()
+        let errorData = errorPipe.fileHandleForReading.readDataToEndOfFile()
+        process.waitUntilExit()
+        guard process.terminationStatus == 0 else {
+            // diskutil explains the failure (e.g. a volume in use) on stderr
+            let message = String(decoding: errorData, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines)
+            throw NSError(domain: "HCDriveManager.eject", code: Int(process.terminationStatus),
+                          userInfo: [NSLocalizedDescriptionKey: message.isEmpty ? "diskutil eject \(bsdName) failed" : message])
+        }
+    }
+
     // MARK: - Helpers
-    
+
     // Checks via POSIX statfs whether a volume is a system APFS clone (/System/Volumes/Data)
     nonisolated private static func isSystemDataVolume(at path: String) -> Bool {
         guard path != "/" else { return false }

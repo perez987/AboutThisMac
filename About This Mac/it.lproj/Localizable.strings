@@ -34,6 +34,8 @@
 "storage.protocol.apple_fabric" = "Apple Fabric";
 "storage.protocol.sd_card" = "Scheda SD";
 "storage.protocol.disk_image" = "Immagine disco";
+"storage.eject" = "Espelli";
+"storage.eject_error_title" = "Impossibile espellere “%@”";
 
 /* Storage Popover */
 "storage.key.mount_point" = "Punto di montaggio";

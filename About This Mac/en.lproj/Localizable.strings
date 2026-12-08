@@ -33,6 +33,8 @@
 "storage.protocol.apple_fabric" = "Apple Fabric";
 "storage.protocol.sd_card" = "SD Card";
 "storage.protocol.disk_image" = "Disk Image";
+"storage.eject" = "Eject";
+"storage.eject_error_title" = "The disk “%@” couldn’t be ejected";
 
 /* Storage Popover */
 "storage.key.mount_point" = "Mount Point";

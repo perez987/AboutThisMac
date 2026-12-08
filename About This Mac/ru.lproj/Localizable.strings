@@ -35,6 +35,8 @@
 "storage.protocol.apple_fabric" = "Apple Fabric";
 "storage.protocol.sd_card" = "SD-карта";
 "storage.protocol.disk_image" = "Образ диска";
+"storage.eject" = "Извлечь";
+"storage.eject_error_title" = "Не удалось извлечь «%@»";
 
 /* Storage Popover */
 "storage.key.mount_point" = "Точка монтирования";

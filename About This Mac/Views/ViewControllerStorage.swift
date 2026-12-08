@@ -125,6 +125,8 @@ private struct StorageDriveCardView: View {
     @Binding var cachedDetails: [StorageDetailItem]?
     @State private var showPopover = false
     @State private var isHovering = false
+    @State private var isEjecting = false
+    @State private var ejectError: String?
 
     var body: some View {
         let percentValue = Double(drive.percentage) / 100.0
@@ -218,6 +220,12 @@ private struct StorageDriveCardView: View {
             RoundedRectangle(cornerRadius: 15)
                 .stroke(Color.white.opacity(isHovering ? 0.15 : 0.05), lineWidth: 1)
         )
+        .overlay(alignment: .topTrailing) {
+            if drive.isEjectable {
+                EjectButton(isEjecting: isEjecting, action: ejectDrive)
+                    .padding(10)
+            }
+        }
         .shadow(color: Color.black.opacity(0.1), radius: 15, x: 0, y: 2)
         .scaleEffect(isHovering ? 1.01 : 1.0)
         .animation(.easeOut(duration: 0.15), value: isHovering)
@@ -234,6 +242,62 @@ private struct StorageDriveCardView: View {
         .popover(isPresented: $showPopover, arrowEdge: .bottom) {
             DriveDetailsPopover(drive: drive, cachedDetails: $cachedDetails)
         }
+        .alert(
+            String(format: NSLocalizedString("storage.eject_error_title", comment: ""), drive.name),
+            isPresented: Binding(get: { ejectError != nil }, set: { if !$0 { ejectError = nil } })
+        ) {
+            // No actions: SwiftUI adds a localized OK button
+        } message: {
+            Text(ejectError ?? "")
+        }
+    }
+
+    private func ejectDrive() {
+        guard !isEjecting else { return }
+        isEjecting = true
+        showPopover = false
+        Task {
+            do {
+                // On success the unmount notification removes this card
+                try await HCDriveManager.shared.eject(drive)
+            } catch {
+                ejectError = error.localizedDescription
+            }
+            isEjecting = false
+        }
+    }
+}
+
+// MARK: - Eject Button
+
+private struct EjectButton: View {
+    let isEjecting: Bool
+    let action: () -> Void
+    @State private var isHovering = false
+
+    var body: some View {
+        Button(action: action) {
+            Group {
+                if isEjecting {
+                    ProgressView()
+                        .controlSize(.small)
+                } else {
+                    Image(systemName: "eject.fill")
+                        .font(.system(size: 11, weight: .bold))
+                }
+            }
+            .foregroundColor(.primary.opacity(isHovering ? 0.95 : 0.65))
+            .frame(width: 26, height: 26)
+            .background(Circle().fill(Color.primary.opacity(isHovering ? 0.18 : 0.07)))
+            .overlay(Circle().stroke(Color.primary.opacity(isHovering ? 0.3 : 0.12), lineWidth: 1))
+            .scaleEffect(isHovering ? 1.08 : 1.0)
+            .animation(.easeOut(duration: 0.15), value: isHovering)
+            .contentShape(Circle())
+        }
+        .buttonStyle(.plain)
+        .disabled(isEjecting)
+        .help(NSLocalizedString("storage.eject", comment: ""))
+        .onHover { isHovering = $0 }
     }
 }
 
