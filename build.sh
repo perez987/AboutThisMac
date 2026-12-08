@@ -3,8 +3,9 @@
 # Builds, signs with Developer ID, notarizes and staples the About This Mac .dmg installers.
 #
 # Usage:
-#   ./build.sh            # arm64, x86_64 and universal
+#   ./build.sh            # universal (default)
 #   ./build.sh arm64      # a single architecture (arm64 | x86_64 | universal)
+#   ./build.sh all        # arm64, x86_64 and universal
 #
 # BEFORE THE FIRST RUN — one-time setup for signing and notarization:
 #
@@ -42,15 +43,20 @@ if [ "${GITHUB_EVENT_NAME:-}" = "pull_request" ]; then
 fi
 
 PROJECT_DIR="$(cd "$(dirname "$0")" && pwd)"
+XCODE_DIR="$PROJECT_DIR/Xcode-project"
 APP_NAME="About This Mac"
 SCHEME_NAME="About This Mac"
 BUILD_DIR="$PROJECT_DIR/Build"
 
-if [ $# -eq 0 ] && [ -z "${MACSENSE_ARCH:-}" ]; then
-    TARGETS=("arm64" "x86_64" "universal")
-else
-    TARGETS=("${1:-$MACSENSE_ARCH}")
-fi
+REQUESTED_ARCH="${1:-${MACSENSE_ARCH:-universal}}"
+case "$REQUESTED_ARCH" in
+    all)                     TARGETS=("arm64" "x86_64" "universal") ;;
+    arm64|x86_64|universal)  TARGETS=("$REQUESTED_ARCH") ;;
+    *)
+        echo "❌ Unknown architecture: $REQUESTED_ARCH (use arm64, x86_64, universal or all)" >&2
+        exit 1
+        ;;
+esac
 
 if [ -n "$SIGN_IDENTITY" ]; then
     # Fail early (before minutes of building) if signing or notarization can't work.
@@ -120,7 +126,7 @@ build_target() {
     fi
 
     xcodebuild archive \
-      -project "$PROJECT_DIR/${APP_NAME}.xcodeproj" \
+      -project "$XCODE_DIR/${APP_NAME}.xcodeproj" \
       -scheme "$SCHEME_NAME" \
       -configuration Release \
       -archivePath "$ARCHIVE_PATH" \
@@ -262,6 +268,13 @@ cat << 'NOTES' > "$NOTES_FILE"
 NOTES
 
 sed -i "" "s/__VER__/$LAST_VERSION/g" "$NOTES_FILE"
+
+# List only the DMGs that were actually built.
+for arch in arm64 x86_64 universal; do
+    if [[ " ${TARGETS[*]} " != *" $arch "* ]]; then
+        sed -i "" "/-v${LAST_VERSION}-${arch}\.dmg/d" "$NOTES_FILE"
+    fi
+done
 
 for dmg in "${BUILT_DMGS[@]}"; do
     if [ -f "$dmg" ]; then

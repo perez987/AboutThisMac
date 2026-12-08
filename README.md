@@ -143,15 +143,20 @@ Clone the repository and execute `build.sh`:
 git clone https://github.com
 cd About-This-Mac
 chmod +x build.sh
-
-# Build all targets (arm64, x86_64, universal)
 ./build.sh
-
-# Or build a specific architecture only
-./build.sh arm64
 ```
 
-The compiled `.dmg` packages and `RELEASE_NOTES.md` will be generated inside the `Build/` directory.
+By default, `build.sh` builds only the **universal** version (`arm64` + `x86_64` in a single app). Pass an argument to build one specific architecture or all three:
+
+| Command | Output |
+|---|---|
+| `./build.sh` | Universal `.dmg` (default) |
+| `./build.sh universal` | Universal `.dmg` (same as the default) |
+| `./build.sh arm64` | Apple Silicon `.dmg` only |
+| `./build.sh x86_64` | Intel `.dmg` only |
+| `./build.sh all` | The three `.dmg` files: `arm64`, `x86_64` and `universal` |
+
+The compiled `.dmg` packages and `RELEASE_NOTES.md` will be generated inside the `Build/` directory. The release notes list only the `.dmg` files that were built.
 
 ## License
 
