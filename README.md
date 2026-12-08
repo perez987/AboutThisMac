@@ -153,7 +153,7 @@ By default, `build.sh` builds only the **universal** version (`arm64` + `x86_64`
 | `./build.sh x86_64` | Intel `.dmg` only |
 | `./build.sh all` | The three `.dmg` files: `arm64`, `x86_64` and `universal` |
 
-The compiled `.dmg` packages and `RELEASE_NOTES.md` will be generated inside the `Build/` directory. The release notes list only the `.dmg` files that were built.
+The compiled `.dmg` packages will be generated inside the `Build/` directory.
 
 ## License
 

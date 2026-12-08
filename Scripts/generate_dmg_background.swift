@@ -166,7 +166,7 @@ versionBadge.fill()
 color(0.08, 0.12, 0.20, 0.16).setStroke()
 versionBadge.lineWidth = 1
 versionBadge.stroke()
-text("v" + version, x: 596, y: 50, w: 84, size: 12, weight: .semibold,
+text(version, x: 596, y: 50, w: 84, size: 12, weight: .semibold,
      tint: color(0.16, 0.21, 0.30), alignment: .center, monospaced: true)
 
 // 5 and 6. Lightened neutral cards (both white and black Finder labels stay readable)

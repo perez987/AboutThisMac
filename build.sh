@@ -77,7 +77,6 @@ fi
 
 mkdir -p "$BUILD_DIR"
 BUILT_DMGS=()
-LAST_VERSION="0.0.1"
 
 build_target() {
     local MACSENSE_ARCH="$1"
@@ -143,12 +142,11 @@ build_target() {
 
     local APP_VERSION
     APP_VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$APP_BUNDLE/Contents/Info.plist" 2>/dev/null || echo "0.0.1")
-    LAST_VERSION="$APP_VERSION"
-    local DMG_PATH="$BUILD_DIR/${APP_NAME}-v${APP_VERSION}-${MACSENSE_ARCH}.dmg"
+    local DMG_PATH="$BUILD_DIR/${APP_NAME}-${APP_VERSION}-${MACSENSE_ARCH}.dmg"
 
     rm -f "$BUILD_DIR/${APP_NAME}-"*"-${MACSENSE_ARCH}.dmg" "$BUILD_DIR/${APP_NAME}-${MACSENSE_ARCH}.dmg"
 
-    echo "   • Version:   v$APP_VERSION"
+    echo "   • Version:   $APP_VERSION"
     echo -n "   • MacSense:  "
     lipo -archs "$APP_BUNDLE/Contents/MacOS/$APP_NAME"
 
@@ -243,66 +241,9 @@ for target in "${TARGETS[@]}"; do
     build_target "$target"
 done
 
-# Release notes template for GitHub, in English and Russian. __VER__ is replaced below
-# and the SHA-256 of every built DMG is appended at the end.
-NOTES_FILE="$BUILD_DIR/RELEASE_NOTES.md"
-cat << 'NOTES' > "$NOTES_FILE"
-# About This Mac v__VER__
-
-🇬🇧 **English** · 🇷🇺 **Русский** (below / ниже)
-
-## What's new
-* Added / improved: *(describe the key changes in this release)*
-* Fixed: *(list the bugs that were fixed)*
-
-## Which file to download
-* **`About This Mac-v__VER__-arm64.dmg`** — for Macs with Apple Silicon chips (M1 / M2 / M3 / M4 and newer)
-* **`About This Mac-v__VER__-x86_64.dmg`** — for Macs with Intel processors
-* **`About This Mac-v__VER__-universal.dmg`** — universal version (works on any Mac)
-
-## Installation
-1. Open the downloaded `.dmg` and drag **About This Mac** into the **Applications** folder.
-2. The app is signed with Developer ID and notarized by Apple: it opens normally, with no Gatekeeper warnings.
-
----
-
-## Что нового
-* Добавлено / улучшено: *(опишите ключевые изменения этого релиза)*
-* Исправлено: *(укажите исправленные ошибки)*
-
-## Какой файл скачать
-* **`About This Mac-v__VER__-arm64.dmg`** — для Mac на чипах Apple Silicon (M1 / M2 / M3 / M4 и новее)
-* **`About This Mac-v__VER__-x86_64.dmg`** — для Mac на процессорах Intel
-* **`About This Mac-v__VER__-universal.dmg`** — универсальная версия (подходит для любых Mac)
-
-## Установка
-1. Откройте скачанный `.dmg` и перетащите **About This Mac** в папку **Программы (Applications)**.
-2. Приложение подписано сертификатом Developer ID и нотаризовано Apple: оно открывается обычным образом, без предупреждений Gatekeeper.
-
----
-
-## Checksums / Контрольные суммы (SHA-256)
-~~~text
-NOTES
-
-sed -i "" "s/__VER__/$LAST_VERSION/g" "$NOTES_FILE"
-
-# List only the DMGs that were actually built.
-for arch in arm64 x86_64 universal; do
-    if [[ " ${TARGETS[*]} " != *" $arch "* ]]; then
-        sed -i "" "/-v${LAST_VERSION}-${arch}\.dmg/d" "$NOTES_FILE"
-    fi
-done
-
-for dmg in "${BUILT_DMGS[@]}"; do
-    if [ -f "$dmg" ]; then
-        shasum -a 256 "$dmg" | awk -F/ '{print $1 " " $NF}' >> "$NOTES_FILE"
-    fi
-done
-
-echo '~~~' >> "$NOTES_FILE"
-
 echo ""
 echo "🎉 All requested builds finished successfully!"
 echo "   • Folder:       $BUILD_DIR"
-echo "   • GitHub Notes: $NOTES_FILE"
+for dmg in "${BUILT_DMGS[@]}"; do
+    echo "   • DMG:          $(basename "$dmg")"
+done
