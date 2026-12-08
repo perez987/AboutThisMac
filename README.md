@@ -73,10 +73,7 @@ The main difference compared to the original repo is that, in mine, the app is n
 
 ## Installation
 
-1. Go to the **[Releases](../../releases)** page and download the appropriate `.dmg` installer:
-   * `About This Mac-vX.X.X-arm64.dmg` — for **Apple Silicon** Macs
-   * `About This Mac-vX.X.X-x86_64.dmg` — for **Intel-based** Macs
-   * `About This Mac-vX.X.X-universal.dmg` — **Universal** build (compatible with all Macs)
+1. Go to the Releases page and download the `.dmg` installer: compatible with all Macs
 2. Open the downloaded `.dmg` file and drag **About This Mac** into your **Applications** folder.
 
 The app and the `.dmg` are signed with a Developer ID certificate and notarized by Apple, so the app opens with no Gatekeeper warnings.

@@ -104,6 +104,7 @@ build_target() {
     # Xcode signs every target (app + FanHelper) itself, with the project's entitlements,
     # Hardened Runtime and a secure timestamp: everything notarization requires.
     # Re-signing afterwards with `codesign --deep` would drop the app's entitlements.
+    # (Only Sparkle's nested helpers are re-signed afterwards, see step 2.)
     local SIGN_FLAGS
     if [ -n "$SIGN_IDENTITY" ]; then
         SIGN_FLAGS=(
@@ -159,6 +160,23 @@ build_target() {
     fi
 
     if [ -n "$SIGN_IDENTITY" ]; then
+        # Xcode signs Sparkle.framework itself but leaves its nested helpers (Autoupdate,
+        # Updater.app and the XPC services) with Sparkle's ad hoc signature, which
+        # notarization rejects. Re-sign them inside-out with Developer ID, then the
+        # framework, then the app (keeping the app's entitlements and flags).
+        local SPARKLE="$APP_BUNDLE/Contents/Frameworks/Sparkle.framework"
+        if [ -d "$SPARKLE" ]; then
+            echo "🔏 Re-signing Sparkle.framework helpers..."
+            local SPARKLE_B="$SPARKLE/Versions/B"
+            local CS=(codesign --force --timestamp --options runtime --sign "$SIGN_IDENTITY")
+            "${CS[@]}" "$SPARKLE_B/XPCServices/Installer.xpc"
+            "${CS[@]}" --preserve-metadata=entitlements "$SPARKLE_B/XPCServices/Downloader.xpc"
+            "${CS[@]}" "$SPARKLE_B/Autoupdate"
+            "${CS[@]}" "$SPARKLE_B/Updater.app"
+            "${CS[@]}" "$SPARKLE"
+            "${CS[@]}" --preserve-metadata=entitlements,requirements,flags,runtime "$APP_BUNDLE"
+        fi
+
         echo "🔐 Checking the Developer ID signature..."
         codesign --verify --deep --strict --verbose=2 "$APP_BUNDLE"
 
