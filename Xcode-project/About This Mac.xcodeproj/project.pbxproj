@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		D9A1F94B301CFEDB00CAC1F6 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = D9A1F94A301CFEDB00CAC1F6 /* Sparkle */; };
+		D9BA05882FA7B63900D73D31 /* UpdateController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9BA05872FA7B62F00D73D31 /* UpdateController.swift */; };
 		114545F62710E3AE0017655D /* Shell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 114545F52710E3AE0017655D /* Shell.swift */; };
 		115D921226D6F65500F5DF35 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 115D921126D6F65500F5DF35 /* AppDelegate.swift */; };
 		115D921426D6F65500F5DF35 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 115D921326D6F65500F5DF35 /* ViewController.swift */; };
@@ -112,6 +114,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		D9BA05872FA7B62F00D73D31 /* UpdateController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateController.swift; sourceTree = "<group>"; };
 		114545F52710E3AE0017655D /* Shell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Shell.swift; sourceTree = "<group>"; };
 		115D920E26D6F65500F5DF35 /* About This Mac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "About This Mac.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		115D921126D6F65500F5DF35 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -181,6 +184,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A37293F530BEF0A200F680C9 /* IOBluetooth.framework in Frameworks */,
+				D9A1F94B301CFEDB00CAC1F6 /* Sparkle in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -250,6 +254,7 @@
 				C1LOADIND000000000000002 /* LoadingIndicatorController.swift */,
 				9664A9122BECC81D00B5E306 /* SystemFunctions.swift */,
 				C1D8307C2AAE57E500ABD4A4 /* Tooltips.swift */,
+				D9BA05872FA7B62F00D73D31 /* UpdateController.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -330,6 +335,7 @@
 			);
 			name = "About This Mac";
 			packageProductDependencies = (
+				D9A1F94A301CFEDB00CAC1F6 /* Sparkle */,
 			);
 			productName = "About This Hack";
 			productReference = 115D920E26D6F65500F5DF35 /* About This Mac.app */;
@@ -397,6 +403,7 @@
 			);
 			mainGroup = 115D920526D6F65500F5DF35;
 			packageReferences = (
+				D9A1F949301CFEDB00CAC1F6 /* XCRemoteSwiftPackageReference "Sparkle" */,
 			);
 			projectDirPath = "";
 			projectRoot = "";
@@ -476,6 +483,7 @@
 				114545F62710E3AE0017655D /* Shell.swift in Sources */,
 				A37293F130BEECA800F680C9 /* BluetoothView.swift in Sources */,
 				C1D8307D2AAE57E500ABD4A4 /* Tooltips.swift in Sources */,
+				D9BA05882FA7B63900D73D31 /* UpdateController.swift in Sources */,
 				DC68705C2A6474B600CAD908 /* HCDisplay.swift in Sources */,
 				C1EDE5612AC9E70C00878889 /* InitGlobalVariables.swift in Sources */,
 				A37293F330BEECDF00F680C9 /* ViewControllerBluetooth.swift in Sources */,
@@ -870,6 +878,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		D9A1F949301CFEDB00CAC1F6 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.9.4;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		D9A1F94A301CFEDB00CAC1F6 /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D9A1F949301CFEDB00CAC1F6 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 115D920626D6F65500F5DF35 /* Project object */;
 }

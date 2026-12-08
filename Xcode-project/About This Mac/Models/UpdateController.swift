@@ -1,6 +1,6 @@
 //
 //  UpdateController.swift
-//  About This Hack
+//  About This Mac
 //
 
 import Sparkle

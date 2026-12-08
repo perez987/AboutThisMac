@@ -24,6 +24,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     
     private var mainWindow: NSWindow?
     private var languageSelectorWindowController: LanguageSelectorWindowController?
+    private var updaterController: UpdaterController?
     
     // END: - Properties -----------------------------------------
     
@@ -38,6 +39,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     
     
     func applicationWillFinishLaunching(_: Notification) {
+        updaterController = UpdaterController()
         NSApp.mainMenu = createMainMenu()
     }
     
@@ -190,12 +192,13 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     
     // MARK: - Sparkle Updates -----------------------------------------
     
-    // Placeholder: Sparkle is not integrated yet, so this action does nothing.
     @IBAction func checkForUpdates(_: Any) {
+        updaterController?.checkForUpdates()
     }
     
     func validateMenuItem(_ menuItem: NSMenuItem) -> Bool {
         if menuItem.action == #selector(checkForUpdates(_:)) {
+            return updaterController?.canCheckForUpdates ?? false
         }
         if menuItem.action == #selector(showAudio(_:)) {
             return AppState.shared.shouldShowAudioTab
@@ -220,6 +223,20 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
             action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)),
             keyEquivalent: ""
         ))
+        appMenu.addItem(.separator())
+        
+        let checkForUpdatesItem = NSMenuItem(
+            title: NSLocalizedString("Check for Updates...", comment: "Menu item to check for app updates"),
+            action: #selector(checkForUpdates(_:)),
+            keyEquivalent: "u"
+        )
+        checkForUpdatesItem.keyEquivalentModifierMask = .command
+        checkForUpdatesItem.target = self
+        checkForUpdatesItem.image = NSImage(
+            systemSymbolName: "arrow.triangle.2.circlepath",
+            accessibilityDescription: nil
+        )
+        appMenu.addItem(checkForUpdatesItem)
         appMenu.addItem(.separator())
         
         let servicesItem = NSMenuItem(

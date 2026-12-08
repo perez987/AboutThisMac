@@ -329,3 +329,6 @@ Anchor Apple & Opus";
 
 /* About window */
 "about.version" = "Versión %@ (Build %@)";
+
+/* Sparkle updater */
+"Check for Updates..." = "Buscar actualizaciones...";
