@@ -3,16 +3,21 @@
     <channel>
     <title>About This Mac</title>
        <item>
-            <title>Version 2.0.5</title>
-            <description></description>
-            <sparkle:version>007</sparkle:version>
-            <sparkle:shortVersionString>2.0.5</sparkle:shortVersionString>
+            <title>Version 2.0.6</title>
+            <description><![CDATA[
+                <h3>What's New in About This Mac 2.0.6</h3>
+                <ul>
+                    <li>Add script to automate the DMG publication in GitHub</li>
+                </ul>
+            ]]></description>
+            <sparkle:version>008</sparkle:version>
+            <sparkle:shortVersionString>2.0.6</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.6</sparkle:minimumSystemVersion>
-            <pubDate>Tue, 08 Dec 2026 11:57:55 +0000</pubDate>
+            <pubDate>Wed, 09 Dec 2026 18:39:42 +0100</pubDate>
             <enclosure
-                url="https://github.com/perez987/AboutThisMac/releases/download/2.0.5/About.This.Mac-2.0.5-universal.dmg"
-                length="5573429"
-                sparkle:edSignature="cAObRqnTUr+gl+DgcAThLEfuT0hLPo90Z1IpklxzVLrVUTvei/Kj1am4DhvVJwaw8+Pj0yIoF4DDI6/x9VDACg=="
+                url="https://github.com/perez987/AboutThisMac/releases/download/2.0.6/About.This.Mac-2.0.6-universal.dmg"
+                length="5607221"
+                sparkle:edSignature="PgDgy5BJJPG+LKd3d3gBxS8x9Nj6usqqTPPzipNnQQhlUHaeFBCkvsIgTEzGHq07fBXXZvMNYijWR4t3jlIXCQ=="
                 type="application/octet-stream"
             />
         </item>
