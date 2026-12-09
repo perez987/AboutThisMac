@@ -37,6 +37,9 @@
 "storage.protocol.disk_image" = "Образ диска";
 "storage.eject" = "Извлечь";
 "storage.eject_error_title" = "Не удалось извлечь «%@»";
+"storage.efi.mount" = "Смонтировать EFI";
+"storage.efi.unmount" = "Отключить EFI";
+"storage.efi.open_finder" = "Открыть в Finder";
 
 /* Storage Popover */
 "storage.key.mount_point" = "Точка монтирования";

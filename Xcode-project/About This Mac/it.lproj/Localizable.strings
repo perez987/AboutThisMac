@@ -36,6 +36,9 @@
 "storage.protocol.disk_image" = "Immagine disco";
 "storage.eject" = "Espelli";
 "storage.eject_error_title" = "Impossibile espellere “%@”";
+"storage.efi.mount" = "Monta EFI";
+"storage.efi.unmount" = "Smonta EFI";
+"storage.efi.open_finder" = "Mostra nel Finder";
 
 /* Storage Popover */
 "storage.key.mount_point" = "Punto di montaggio";

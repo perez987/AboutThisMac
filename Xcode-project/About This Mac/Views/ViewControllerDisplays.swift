@@ -296,7 +296,6 @@ struct DisplaysView: View {
                 emptyStateView
             } else {
                 carouselSection
-                    .pagingSwipe(dragMinimumDistance: 30, dragThreshold: 40, onPrevious: previousDisplay, onNext: nextDisplay)
             }
             
             Spacer()
@@ -325,67 +324,31 @@ struct DisplaysView: View {
     }
     
     private var carouselSection: some View {
-        VStack(spacing: 16) {
-            HStack(spacing: 24) {
-                if displays.count > 1 {
-                    chevronButton("chevron.left", enabled: currentIndex > 0, action: previousDisplay)
-                }
-                
-                if displays.indices.contains(currentIndex) {
-                    DisplayCardView(
-                        display: displays[currentIndex],
-                        gpuInfo: gpuInfo,
-                        isAnimated: isAnimated
-                    )
-                    .id(displays[currentIndex].id)
-                    .transition(.opacity.combined(with: .scale(scale: 0.96)))
-                }
-                
-                if displays.count > 1 {
-                    chevronButton("chevron.right", enabled: currentIndex < displays.count - 1, action: nextDisplay)
-                }
-            }
-            
-            if displays.count > 1 {
-                HStack(spacing: 8) {
-                    ForEach(0..<displays.count, id: \.self) { index in
-                        Circle()
-                            .fill(index == currentIndex ? Color.primary : Color.secondary.opacity(0.35))
-                            .frame(width: 6, height: 6)
-                            .onTapGesture {
-                                withAnimation(.easeInOut(duration: 0.2)) {
-                                    currentIndex = index
-                                }
-                            }
-                    }
-                }
-            }
-        }
-    }
-    
-    private func chevronButton(_ systemName: String, enabled: Bool, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Image(systemName: systemName)
-                .font(.system(size: 20, weight: .semibold))
-                .foregroundColor(enabled ? .primary : .secondary.opacity(0.3))
-                .frame(width: 32, height: 32)
-                .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .disabled(!enabled)
-    }
-    
-    private func previousDisplay() {
-        guard currentIndex > 0 else { return }
-        withAnimation(.easeInOut(duration: 0.2)) {
-            currentIndex -= 1
-        }
-    }
-    
-    private func nextDisplay() {
-        guard currentIndex < displays.count - 1 else { return }
-        withAnimation(.easeInOut(duration: 0.2)) {
-            currentIndex += 1
+        HardwareCarouselView(
+            items: displays,
+            currentIndex: $currentIndex,
+            cardWidth: nil,
+            horizontalSpacing: 24,
+            horizontalPadding: 0,
+            chevronSize: 20,
+            chevronWeight: .semibold,
+            chevronFrame: 32,
+            alwaysShowChevrons: false,
+            dotSize: 6,
+            dotSpacing: 8,
+            activeDotColor: .primary,
+            inactiveDotColor: Color.secondary.opacity(0.35),
+            indicatorBottomPadding: 0,
+            dragMinimumDistance: 30,
+            dragThreshold: 40,
+            animationDuration: 0.2,
+            transition: .opacity.combined(with: .scale(scale: 0.96))
+        ) { display in
+            DisplayCardView(
+                display: display,
+                gpuInfo: gpuInfo,
+                isAnimated: isAnimated
+            )
         }
     }
     

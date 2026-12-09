@@ -35,6 +35,9 @@
 "storage.protocol.disk_image" = "Disk Image";
 "storage.eject" = "Eject";
 "storage.eject_error_title" = "The disk “%@” couldn’t be ejected";
+"storage.efi.mount" = "Mount EFI";
+"storage.efi.unmount" = "Unmount EFI";
+"storage.efi.open_finder" = "Show in Finder";
 
 /* Storage Popover */
 "storage.key.mount_point" = "Mount Point";

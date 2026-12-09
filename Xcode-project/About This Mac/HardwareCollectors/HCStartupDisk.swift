@@ -80,9 +80,9 @@ final class HCDriveManager: ObservableObject, @unchecked Sendable {
         Task {
             await reloadDrives()
         }
-        // Keep the list (and the sidebar's Storage/Storages title) current as volumes come and go.
+        // Keep the list (and the sidebar's Storage/Storages title) current as volumes come, go or are renamed.
         let workspaceCenter = NSWorkspace.shared.notificationCenter
-        for name in [NSWorkspace.didMountNotification, NSWorkspace.didUnmountNotification] {
+        for name in [NSWorkspace.didMountNotification, NSWorkspace.didUnmountNotification, NSWorkspace.didRenameVolumeNotification] {
             workspaceCenter.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
                 Task { @MainActor in self?.reloadDrives() }
             }

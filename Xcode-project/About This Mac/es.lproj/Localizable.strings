@@ -36,6 +36,9 @@
 "storage.protocol.disk_image" = "Imagen de disco";
 "storage.eject" = "Expulsar";
 "storage.eject_error_title" = "No se ha podido expulsar «%@»";
+"storage.efi.mount" = "Montar EFI";
+"storage.efi.unmount" = "Desmontar EFI";
+"storage.efi.open_finder" = "Mostrar en el Finder";
 
 /* Storage Popover */
 "storage.key.mount_point" = "Punto de montaje";
