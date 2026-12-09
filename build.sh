@@ -29,6 +29,9 @@
 #
 # Requirements: Xcode (macOS 15 SDK), Python 3 with dmgbuild.
 #
+# Next to each .dmg it writes <dmg>.commit with the commit it was built from ("dirty" if there
+# were uncommitted changes). Scripts/publish.sh uses it to tag the GitHub Release.
+#
 set -euo pipefail
 
 # Developer ID signing + notarization.
@@ -73,6 +76,15 @@ if [ -n "$SIGN_IDENTITY" ]; then
     echo "🔐 Signing with: $SIGN_IDENTITY"
 else
     echo "⚠️  SIGN_IDENTITY is empty: building UNSIGNED (no notarization)."
+fi
+
+# Commit being built, for Scripts/publish.sh. New files count as changes too.
+if SOURCE_COMMIT=$(git -C "$PROJECT_DIR" rev-parse HEAD 2>/dev/null) \
+   && [ -z "$(git -C "$PROJECT_DIR" status --porcelain)" ]; then
+    echo "📌 Building commit ${SOURCE_COMMIT:0:7}"
+else
+    SOURCE_COMMIT="dirty"
+    echo "⚠️  Uncommitted changes: Scripts/publish.sh won't publish this build."
 fi
 
 mkdir -p "$BUILD_DIR"
@@ -145,6 +157,7 @@ build_target() {
     local DMG_PATH="$BUILD_DIR/${APP_NAME}-${APP_VERSION}-${MACSENSE_ARCH}.dmg"
 
     rm -f "$BUILD_DIR/${APP_NAME}-"*"-${MACSENSE_ARCH}.dmg" "$BUILD_DIR/${APP_NAME}-${MACSENSE_ARCH}.dmg"
+    rm -f "$BUILD_DIR/${APP_NAME}-"*"-${MACSENSE_ARCH}.dmg.commit"
 
     echo "   • Version:   $APP_VERSION"
     echo -n "   • MacSense:  "
@@ -233,6 +246,7 @@ build_target() {
     fi
 
     rm -rf "$ARCHIVE_PATH" "$BG_TIFF"
+    echo "$SOURCE_COMMIT" > "$DMG_PATH.commit"
     BUILT_DMGS+=("$DMG_PATH")
     echo "✅ Build ($MACSENSE_ARCH) finished: $DMG_PATH"
 }

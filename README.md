@@ -155,6 +155,21 @@ By default, `build.sh` builds only the **universal** version (`arm64` + `x86_64`
 
 The compiled `.dmg` packages will be generated inside the `Build/` directory.
 
+### Publishing a Release
+
+`Scripts/publish.sh` publishes the universal `.dmg` made by `build.sh` in [perez987/AboutThisMac](https://github.com/perez987/AboutThisMac): it creates the GitHub Release with its notes, signs the update for Sparkle and updates `appcast.xml` on `main`. It needs `gh` signed in (`gh auth login`) and the Sparkle EdDSA private key in the keychain.
+
+1. Raise `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` in the project (Sparkle compares the build number), then commit and push to `main`.
+2. Run `./build.sh`.
+3. Publish, with one change per line in the notes:
+
+```bash
+# Optional: run all the checks without publishing anything
+DRY_RUN=1 RELEASE_NOTES=$'First change\nSecond change' ./Scripts/publish.sh
+# Publish
+RELEASE_NOTES=$'First change\nSecond change' ./Scripts/publish.sh
+```
+
 ## License
 
 This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.

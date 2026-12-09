@@ -135,6 +135,21 @@ chmod +x build.sh
 
 Готовые `.dmg`-файлы появятся в папке `Build/`.
 
+### Публикация релиза
+
+`Scripts/publish.sh` публикует универсальный `.dmg`, собранный `build.sh`, в [perez987/AboutThisMac](https://github.com/perez987/AboutThisMac): создаёт релиз на GitHub с описанием изменений, подписывает обновление для Sparkle и обновляет `appcast.xml` в ветке `main`. Нужны авторизованный `gh` (`gh auth login`) и закрытый ключ Sparkle EdDSA в связке ключей.
+
+1. Увеличьте `MARKETING_VERSION` и `CURRENT_PROJECT_VERSION` в проекте (Sparkle сравнивает номер сборки), затем сделайте commit и push в `main`.
+2. Запустите `./build.sh`.
+3. Опубликуйте релиз, по одному изменению на строку:
+
+```bash
+# Необязательно: все проверки без публикации
+DRY_RUN=1 RELEASE_NOTES=$'First change\nSecond change' ./Scripts/publish.sh
+# Публикация
+RELEASE_NOTES=$'First change\nSecond change' ./Scripts/publish.sh
+```
+
 ## Лицензия
 
 Проект распространяется под лицензией MIT — подробности в файле [LICENSE](LICENSE).
