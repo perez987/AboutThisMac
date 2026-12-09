@@ -249,9 +249,9 @@
 		C055B7F92ED5D88D00246967 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				A36F124F303C774700876FFD /* AudioDeviceManager.swift */,
 				C1EDE5622AC9E72900878889 /* CreateDataFiles.swift */,
 				C1EDE5602AC9E70C00878889 /* InitGlobalVariables.swift */,
-				C1LOADIND000000000000002 /* LoadingIndicatorController.swift */,
 				9664A9122BECC81D00B5E306 /* SystemFunctions.swift */,
 				C1D8307C2AAE57E500ABD4A4 /* Tooltips.swift */,
 				D9BA05872FA7B62F00D73D31 /* UpdateController.swift */,
@@ -262,11 +262,11 @@
 		C055B7FA2ED5D89700246967 /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				A36F124F303C774700876FFD /* AudioDeviceManager.swift */,
 				A37293F030BEECA500F680C9 /* BluetoothView.swift */,
 				A39D9D10306435D300D94BFB /* ContentView.swift */,
 				LANGSV000000000000002 /* LanguageSelectorView.swift */,
 				LANGWC000000000000002 /* LanguageSelectorWindowController.swift */,
+				C1LOADIND000000000000002 /* LoadingIndicatorController.swift */,
 				A33D18DC3088D3EF00A78057 /* NetworkView.swift */,
 				A3EBEFBD308924FC00C7D68D /* ThermalView.swift */,
 				115D921326D6F65500F5DF35 /* ViewController.swift */,
