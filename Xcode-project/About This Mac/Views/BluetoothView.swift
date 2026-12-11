@@ -55,6 +55,18 @@ struct BluetoothView: View {
                     .font(.system(size: 14, weight: .bold))
                 
                 Spacer()
+
+                if viewModel.hasHardware {
+                    Toggle("", isOn: Binding(
+                        get: { viewModel.isPoweredOn },
+                        set: { viewModel.setPower($0) }
+                    ))
+                    .toggleStyle(.switch)
+                    .controlSize(.small)
+                    .labelsHidden()
+                    .disabled(viewModel.isChangingPower)
+                    .help(NSLocalizedString("bluetooth.power_help", value: "Turn Bluetooth on or off", comment: ""))
+                }
                 
                 if viewModel.isLoading {
                     ProgressView()
@@ -190,6 +202,38 @@ struct BluetoothView: View {
                     monospaced: true
                 )
             }
+
+            Divider()
+                .opacity(0.3)
+                .padding(.top, 6)
+
+            HStack(spacing: 16) {
+                Button {
+                    viewModel.restartBluetoothDaemon()
+                } label: {
+                    HStack(spacing: 5) {
+                        if viewModel.isRestartingDaemon {
+                            ProgressView().controlSize(.mini)
+                        } else {
+                            Image(systemName: "arrow.triangle.2.circlepath")
+                        }
+                        Text(NSLocalizedString("bluetooth.restart_service", value: "Restart Service", comment: ""))
+                    }
+                }
+                .controlSize(.small)
+                .disabled(viewModel.isRestartingDaemon)
+                .help(NSLocalizedString("bluetooth.restart_service_help", value: "Restarts bluetoothd (requires an administrator password)", comment: ""))
+
+                Spacer()
+
+                Button {
+                    BluetoothControls.openSettings()
+                } label: {
+                    Label(NSLocalizedString("bluetooth.open_settings", value: "Bluetooth Settings", comment: ""), systemImage: "gear")
+                }
+                .controlSize(.small)
+            }
+            .padding(.top, 4)
         }
         .padding(14)
         .background(
