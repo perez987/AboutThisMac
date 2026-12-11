@@ -1,7 +1,5 @@
 # About This Mac
 
-**English** | [Русский](README.ru.md)
-
 **Your Mac. At a glance**
 
 A native macOS utility styled after the classic "About This Mac" window, expanded with real-time hardware sensors, power consumption metrics, custom fan curve controls, and detailed audio/display management.
