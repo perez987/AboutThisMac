@@ -3,21 +3,25 @@
     <channel>
     <title>About This Mac</title>
        <item>
-            <title>Version 2.0.6</title>
+            <title>Version 2.0.7</title>
             <description><![CDATA[
+                <h3>What's New in About This Mac 2.0.7</h3>
+                <ul>
+                    <li>Add detection of Thunderbolt buses, Bluetooth controls and system report export</li>
+                </ul>
                 <h3>What's New in About This Mac 2.0.6</h3>
                 <ul>
                     <li>Add script to automate the DMG publication in GitHub</li>
                 </ul>
             ]]></description>
-            <sparkle:version>008</sparkle:version>
-            <sparkle:shortVersionString>2.0.6</sparkle:shortVersionString>
+            <sparkle:version>009</sparkle:version>
+            <sparkle:shortVersionString>2.0.7</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.6</sparkle:minimumSystemVersion>
-            <pubDate>Wed, 09 Dec 2026 18:39:42 +0100</pubDate>
+            <pubDate>Fri, 11 Dec 2026 16:53:34 +0100</pubDate>
             <enclosure
-                url="https://github.com/perez987/AboutThisMac/releases/download/2.0.6/About.This.Mac-2.0.6-universal.dmg"
-                length="5607221"
-                sparkle:edSignature="PgDgy5BJJPG+LKd3d3gBxS8x9Nj6usqqTPPzipNnQQhlUHaeFBCkvsIgTEzGHq07fBXXZvMNYijWR4t3jlIXCQ=="
+                url="https://github.com/perez987/AboutThisMac/releases/download/2.0.7/About.This.Mac-2.0.7-universal.dmg"
+                length="5726006"
+                sparkle:edSignature="qy5Svfan644was/gKUnyL0H+XMwvAapMEItWZa1YbN/ZAHM2ZMQqvl0Tnab3lO6RDVZOgOpjFBXM8FFEwvSACw=="
                 type="application/octet-stream"
             />
         </item>
